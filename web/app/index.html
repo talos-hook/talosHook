@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulate — Talos</title>
+  <meta name="description" content="See a year of trades under TalosHook rules before you launch. The picture follows the hook contracts. It is not a quote from a chain.">
+  <meta name="keywords" content="Talos, TalosHook, Uniswap v4, launch hook, simulator, Elysium, taloshook.xyz">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Talos">
+  <meta property="og:title" content="Simulate — Talos">
+  <meta property="og:description" content="See a year of trades under TalosHook rules before you launch. The picture follows the hook contracts. It is not a quote from a chain.">
+  <meta property="og:url" content="https://taloshook.xyz/app/">
+  <meta property="og:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:secure_url" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Simulate — Talos">
+  <meta name="twitter:description" content="See a year of trades under TalosHook rules before you launch. The picture follows the hook contracts. It is not a quote from a chain.">
+  <meta name="twitter:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta name="twitter:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <link rel="canonical" href="https://taloshook.xyz/app/">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="blueprint">
+  <header class="top">
+    <a class="brand" href="/">
+      <img src="/assets/logo.jpg" alt="" width="32" height="32">
+      Talos
+    </a>
+    <nav class="links">
+      <a href="/">Home</a>
+      <a class="on" href="/app/">App</a>
+      <a href="/docs/">Docs</a>
+    </nav>
+    <button class="btn solid" type="button" id="wallet">Connect wallet</button>
+  </header>
+
+  <div class="appbar">
+    <div class="chain">
+      <button type="button" id="chain-btn" aria-expanded="false">Elysium</button>
+      <div class="chain-menu" id="chain-menu"></div>
+    </div>
+    <div class="modes" role="tablist">
+      <button type="button" id="tab-live" aria-pressed="false">Live</button>
+      <button type="button" id="tab-sim" aria-pressed="true">Simulate</button>
+    </div>
+  </div>
+
+  <section id="live" class="sim hidden">
+    <div class="live-empty" style="grid-column: 1 / -1;">
+      <p class="kicker">Live</p>
+      <h2>No pool is indexed yet.</h2>
+      <p class="lede">Talos launches on Elysium mainnet first. Until that deployment is verified, this tab stays empty on purpose. The simulate tab runs the rules on a model market.</p>
+    </div>
+  </section>
+
+  <section id="simulate" class="sim">
+    <aside class="scenario">
+      <header><span>Scenario</span><button class="btn tiny" type="button" id="reset">Reset</button></header>
+
+      <div class="group">
+        <h3>Add liquidity</h3>
+        <label class="field"><input id="quote" inputmode="decimal" value="100"><em id="quote-unit">HYPE</em></label>
+        <p class="hint">Quote side of the opening position.</p>
+        <label class="field"><input id="token" inputmode="decimal" value="1000000000"><em>TOKEN</em></label>
+        <p class="hint" id="open-price">Together they set the starting price.</p>
+      </div>
+
+      <div class="group">
+        <h3>Pool fee</h3>
+        <div class="fees" id="fees">
+          <button type="button" data-fee="0.0005">0.05%</button>
+          <button type="button" data-fee="0.003" aria-pressed="true">0.30%</button>
+          <button type="button" data-fee="0.01">1.00%</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>The year</h3>
+        <div class="stories" id="stories">
+          <button type="button" data-story="steady"><svg viewBox="0 0 54 22"><path d="M2 18C14 16 24 12 52 4" fill="none" stroke="#1c2447" stroke-width="2"/></svg><span>Steady climb<br><small>a grind up, all year</small></span></button>
+          <button type="button" data-story="meme" aria-pressed="true"><svg viewBox="0 0 54 22"><path d="M2 16C10 16 14 4 22 4s10 12 32 14" fill="none" stroke="#fe0087" stroke-width="2"/></svg><span>Meme cycle<br><small>a violent pump, then the fade</small></span></button>
+          <button type="button" data-story="roller"><svg viewBox="0 0 54 22"><path d="M2 12c6-8 10 8 16 0s10-8 16 0 10 8 18 0" fill="none" stroke="#1c2447" stroke-width="2"/></svg><span>Rollercoaster<br><small>pump, dump, pump again</small></span></button>
+        </div>
+        <p class="hint">Each story brings its own daily volume. The pool chases that price until a hook refuses the swap. On chain that refusal reverts the whole trade. This model shrinks the day so the year can continue. Hover the chart to read a day.</p>
+      </div>
+
+      <div class="group">
+        <h3>The stack</h3>
+        <div class="stack" id="stack"></div>
+      </div>
+
+      <div class="group" id="rules"></div>
+    </aside>
+
+    <div class="results">
+      <div class="stats app" id="stats"></div>
+      <div class="pips" id="pips"></div>
+      <div class="effects" id="effects"></div>
+      <div class="curve" id="curve"></div>
+      <article class="chart-card">
+        <h3>Token price over the year</h3>
+        <svg id="chart" viewBox="0 0 640 280" role="img" aria-label="Price over 364 days"></svg>
+        <div class="legend"><span><i style="background:#fe0087"></i>with the hooks</span><span><i style="background:#1c2447"></i>plain pool, same flow</span></div>
+        <div class="tip hidden" id="tip"></div>
+      </article>
+      <article class="chart-card">
+        <h3>LP fees and hook takes, per month</h3>
+        <svg id="bars" viewBox="0 0 640 180" role="img" aria-label="Monthly LP fees and hook takes"></svg>
+        <div class="legend"><span><i class="box" style="background:#2b46e8"></i>LP fees, kept in the pool</span><span><i class="box" style="background:#fe0087"></i>hook takes, paid out of the output</span></div>
+        <p class="fine" id="fine"></p>
+      </article>
+    </div>
+  </section>
+
+  <div id="wallet-note" class="live-empty hidden" style="width:min(520px,calc(100% - 32px));margin:0 auto 40px;">
+    <h2>Not live yet.</h2>
+    <p>A wallet connects when the Elysium deployment is up. Simulate does not need one. It never sends a transaction.</p>
+  </div>
+
+  <footer class="foot">
+    <div><strong>Talos</strong><div><a href="https://taloshook.xyz">taloshook.xyz</a></div></div>
+    <nav><a href="/">Home</a><a href="/docs/">Docs</a><a href="/docs/hub/">The hub</a><a href="/admin/">Admin</a></nav>
+  </footer>
+  <script src="/engine.js?v=copy"></script>
+  <script src="/app/sim.js?v=copy"></script>
+</body>
+</html>

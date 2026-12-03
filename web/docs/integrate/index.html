@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integrate — Docs · Talos</title>
+  <meta name="description" content="The calls a launchpad makes, in the order the contracts expect.">
+  <meta name="keywords" content="Talos, TalosHook, Uniswap v4, launch hook, Elysium, taloshook.xyz">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Talos">
+  <meta property="og:title" content="Integrate — Docs · Talos">
+  <meta property="og:description" content="The calls a launchpad makes, in the order the contracts expect.">
+  <meta property="og:url" content="https://taloshook.xyz/docs/integrate/">
+  <meta property="og:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:secure_url" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Integrate — Docs · Talos">
+  <meta name="twitter:description" content="The calls a launchpad makes, in the order the contracts expect.">
+  <meta name="twitter:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta name="twitter:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <link rel="canonical" href="https://taloshook.xyz/docs/integrate/">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="blueprint">
+
+<header class="top">
+  <a class="brand" href="/">
+    <img src="/assets/logo.jpg" alt="" width="32" height="32">
+    Talos
+  </a>
+  <nav class="links">
+    <a href="/">Home</a>
+    <a href="/app/">App</a>
+    <a class="on" href="/docs/">Docs</a>
+  </nav>
+  <a class="btn solid" href="/app/">Launch App</a>
+</header>
+<main class="doc-layout">
+  <nav class="side"><p>Getting started</p><a class="" href="/docs/">What is Talos</a><a class="" href="/docs/why/">Why a hub</a><a class="" href="/docs/quick-start/">Quick start</a><a class="" href="/docs/networks/">Networks</a><p>The hooks</p><a class="" href="/docs/cohort-cap/">Cohort cap</a><a class="" href="/docs/conviction-lock/">Conviction lock</a><a class="" href="/docs/stabilizer/">Stabilizer rebate</a><a class="" href="/docs/floor/">Floor graduation</a><a class="" href="/docs/refill/">Refill budget</a><a class="" href="/docs/wave/">Wave schedule</a><a class="" href="/docs/split/">Split stream</a><a class="" href="/docs/band/">Band fee</a><a class="" href="/docs/milestone/">Milestone unlock</a><a class="" href="/docs/twap/">Twap guard</a><a class="" href="/docs/buyback/">Buyback</a><a class="" href="/docs/calm-fee/">Calm fee</a><a class="" href="/docs/pioneer/">Pioneer seats</a><a class="" href="/docs/dump-weight/">Dump weight</a><a class="" href="/docs/match-chest/">Match chest</a><a class="" href="/docs/block-quota/">Block quota</a><a class="" href="/docs/drawdown/">Drawdown fee</a><a class="" href="/docs/sell-delay/">Sell delay</a><a class="" href="/docs/decay-fee/">Decay fee</a><a class="" href="/docs/clip-size/">Clip size</a><a class="" href="/docs/buyer-share/">Buyer share</a><a class="" href="/docs/circulation/">Circulation leash</a><p>Build</p><a class="" href="/docs/hub/">The hub</a><a class="" href="/docs/launch/">Launch a pool</a><a class="on" href="/docs/integrate/">Integrate</a><p>Developers</p><a class="" href="/docs/choosing/">Choosing hooks</a><a class="" href="/docs/developers/">Developer guide</a><a class="" href="/docs/hook-data/">Hook data</a><a class="" href="/docs/gas/">Gas</a><a class="" href="/docs/new-module/">Write a module</a><p>Reference</p><a class="" href="/docs/glossary/">Glossary</a><a class="" href="/docs/limits/">Limits</a></nav>
+  <article class="doc">
+    <select class="doc-jump" aria-label="Docs pages" onchange="location.href=this.value"><option value="/docs/">What is Talos</option><option value="/docs/why/">Why a hub</option><option value="/docs/quick-start/">Quick start</option><option value="/docs/networks/">Networks</option><option value="/docs/cohort-cap/">Cohort cap</option><option value="/docs/conviction-lock/">Conviction lock</option><option value="/docs/stabilizer/">Stabilizer rebate</option><option value="/docs/floor/">Floor graduation</option><option value="/docs/refill/">Refill budget</option><option value="/docs/wave/">Wave schedule</option><option value="/docs/split/">Split stream</option><option value="/docs/band/">Band fee</option><option value="/docs/milestone/">Milestone unlock</option><option value="/docs/twap/">Twap guard</option><option value="/docs/buyback/">Buyback</option><option value="/docs/calm-fee/">Calm fee</option><option value="/docs/pioneer/">Pioneer seats</option><option value="/docs/dump-weight/">Dump weight</option><option value="/docs/match-chest/">Match chest</option><option value="/docs/block-quota/">Block quota</option><option value="/docs/drawdown/">Drawdown fee</option><option value="/docs/sell-delay/">Sell delay</option><option value="/docs/decay-fee/">Decay fee</option><option value="/docs/clip-size/">Clip size</option><option value="/docs/buyer-share/">Buyer share</option><option value="/docs/circulation/">Circulation leash</option><option value="/docs/hub/">The hub</option><option value="/docs/launch/">Launch a pool</option><option value="/docs/integrate/" selected>Integrate</option><option value="/docs/choosing/">Choosing hooks</option><option value="/docs/developers/">Developer guide</option><option value="/docs/hook-data/">Hook data</option><option value="/docs/gas/">Gas</option><option value="/docs/new-module/">Write a module</option><option value="/docs/glossary/">Glossary</option><option value="/docs/limits/">Limits</option></select>
+
+    <p class="kicker">03 · Build</p>
+    <h1>Integrate</h1>
+    <p class="dek">The calls a launchpad makes, in the order the contracts expect.</p>
+    
+<p class="lead"><b>Point the pool at the hub.</b> Point the modules at the hub. Then hand the hub the list.</p>
+<div class="call"><strong>createMarket</strong><pre class="snippet" style="margin:0">wave.attachHub(address(hub));
+cohort.attachHub(address(hub));
+
+wave.createLaunch(key, waveParams);
+cohort.createLaunch(key, cohortParams);
+
+address[] memory modules = new address[](2);
+modules[0] = address(wave);
+modules[1] = address(cohort);
+hub.createMarket(key, modules);
+manager.initialize(key, sqrtPriceX96);</pre></div>
+<p style="margin-top:14px"><code>key.hooks</code> is the hub in every one of those calls. <code>waveParams</code> and <code>cohortParams</code> still name your trusted router and your launch token. Do this before anyone else can initialize the same key, in one transaction.</p>
+<h2>One transaction</h2>
+<p><code>attachHub</code> is once per module, from the wallet that deployed it. Every pool after that can open in a single call. <code>TalosLaunch.open</code> runs <code>createLaunch</code> for each module, then <code>createMarket</code>, then <code>initialize</code>. The launcher becomes the controller for that pool. There is no owner after the call returns.</p>
+<div class="call"><strong>TalosLaunch.open</strong><pre class="snippet" style="margin:0">bytes[] memory calls = new bytes[](2);
+calls[0] = abi.encodeCall(WaveScheduleHook.createLaunch, (key, waveParams));
+calls[1] = abi.encodeCall(CohortCapHook.createLaunch, (key, cohortParams));
+
+new TalosLaunch().open(manager, hub, key, modules, calls, sqrtPriceX96);</pre></div>
+<h2>What a module must not do</h2>
+<p>Do not call <code>poolManager.take</code> yourself while the hub is in the middle of the swap. The debt would sit on your contract, and the credit would sit on the hub. Call the hub's <code>pull</code>, which <code>LaunchHook</code> already does for you when it is attached.</p>
+<p>Do not call <code>updateDynamicLPFee</code> yourself either. The pool only accepts that call from its hook. <code>LaunchHook</code> relays it through the hub.</p>
+
+    <a class="next" href="/docs/choosing/"><span>Next</span><b>Choosing hooks</b><p>Pick the rule that matches the job. Do not stack five versions of the same job.</p></a>
+  </article>
+</main>
+<footer class="foot">
+  <div><strong>Talos</strong><div><a href="https://taloshook.xyz">taloshook.xyz</a></div></div>
+  <nav><a href="/">Home</a><a href="/app/">App</a><a href="/docs/quick-start/">Quick start</a><a href="/admin/">Admin</a></nav>
+</footer>
+</body>
+</html>

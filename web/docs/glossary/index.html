@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossary — Docs · Talos</title>
+  <meta name="description" content="The words these pages use, in plain English.">
+  <meta name="keywords" content="Talos, TalosHook, Uniswap v4, launch hook, Elysium, taloshook.xyz">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Talos">
+  <meta property="og:title" content="Glossary — Docs · Talos">
+  <meta property="og:description" content="The words these pages use, in plain English.">
+  <meta property="og:url" content="https://taloshook.xyz/docs/glossary/">
+  <meta property="og:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:secure_url" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Glossary — Docs · Talos">
+  <meta name="twitter:description" content="The words these pages use, in plain English.">
+  <meta name="twitter:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta name="twitter:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <link rel="canonical" href="https://taloshook.xyz/docs/glossary/">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="blueprint">
+
+<header class="top">
+  <a class="brand" href="/">
+    <img src="/assets/logo.jpg" alt="" width="32" height="32">
+    Talos
+  </a>
+  <nav class="links">
+    <a href="/">Home</a>
+    <a href="/app/">App</a>
+    <a class="on" href="/docs/">Docs</a>
+  </nav>
+  <a class="btn solid" href="/app/">Launch App</a>
+</header>
+<main class="doc-layout">
+  <nav class="side"><p>Getting started</p><a class="" href="/docs/">What is Talos</a><a class="" href="/docs/why/">Why a hub</a><a class="" href="/docs/quick-start/">Quick start</a><a class="" href="/docs/networks/">Networks</a><p>The hooks</p><a class="" href="/docs/cohort-cap/">Cohort cap</a><a class="" href="/docs/conviction-lock/">Conviction lock</a><a class="" href="/docs/stabilizer/">Stabilizer rebate</a><a class="" href="/docs/floor/">Floor graduation</a><a class="" href="/docs/refill/">Refill budget</a><a class="" href="/docs/wave/">Wave schedule</a><a class="" href="/docs/split/">Split stream</a><a class="" href="/docs/band/">Band fee</a><a class="" href="/docs/milestone/">Milestone unlock</a><a class="" href="/docs/twap/">Twap guard</a><a class="" href="/docs/buyback/">Buyback</a><a class="" href="/docs/calm-fee/">Calm fee</a><a class="" href="/docs/pioneer/">Pioneer seats</a><a class="" href="/docs/dump-weight/">Dump weight</a><a class="" href="/docs/match-chest/">Match chest</a><a class="" href="/docs/block-quota/">Block quota</a><a class="" href="/docs/drawdown/">Drawdown fee</a><a class="" href="/docs/sell-delay/">Sell delay</a><a class="" href="/docs/decay-fee/">Decay fee</a><a class="" href="/docs/clip-size/">Clip size</a><a class="" href="/docs/buyer-share/">Buyer share</a><a class="" href="/docs/circulation/">Circulation leash</a><p>Build</p><a class="" href="/docs/hub/">The hub</a><a class="" href="/docs/launch/">Launch a pool</a><a class="" href="/docs/integrate/">Integrate</a><p>Developers</p><a class="" href="/docs/choosing/">Choosing hooks</a><a class="" href="/docs/developers/">Developer guide</a><a class="" href="/docs/hook-data/">Hook data</a><a class="" href="/docs/gas/">Gas</a><a class="" href="/docs/new-module/">Write a module</a><p>Reference</p><a class="on" href="/docs/glossary/">Glossary</a><a class="" href="/docs/limits/">Limits</a></nav>
+  <article class="doc">
+    <select class="doc-jump" aria-label="Docs pages" onchange="location.href=this.value"><option value="/docs/">What is Talos</option><option value="/docs/why/">Why a hub</option><option value="/docs/quick-start/">Quick start</option><option value="/docs/networks/">Networks</option><option value="/docs/cohort-cap/">Cohort cap</option><option value="/docs/conviction-lock/">Conviction lock</option><option value="/docs/stabilizer/">Stabilizer rebate</option><option value="/docs/floor/">Floor graduation</option><option value="/docs/refill/">Refill budget</option><option value="/docs/wave/">Wave schedule</option><option value="/docs/split/">Split stream</option><option value="/docs/band/">Band fee</option><option value="/docs/milestone/">Milestone unlock</option><option value="/docs/twap/">Twap guard</option><option value="/docs/buyback/">Buyback</option><option value="/docs/calm-fee/">Calm fee</option><option value="/docs/pioneer/">Pioneer seats</option><option value="/docs/dump-weight/">Dump weight</option><option value="/docs/match-chest/">Match chest</option><option value="/docs/block-quota/">Block quota</option><option value="/docs/drawdown/">Drawdown fee</option><option value="/docs/sell-delay/">Sell delay</option><option value="/docs/decay-fee/">Decay fee</option><option value="/docs/clip-size/">Clip size</option><option value="/docs/buyer-share/">Buyer share</option><option value="/docs/circulation/">Circulation leash</option><option value="/docs/hub/">The hub</option><option value="/docs/launch/">Launch a pool</option><option value="/docs/integrate/">Integrate</option><option value="/docs/choosing/">Choosing hooks</option><option value="/docs/developers/">Developer guide</option><option value="/docs/hook-data/">Hook data</option><option value="/docs/gas/">Gas</option><option value="/docs/new-module/">Write a module</option><option value="/docs/glossary/" selected>Glossary</option><option value="/docs/limits/">Limits</option></select>
+
+    <p class="kicker">04 · Reference</p>
+    <h1>Glossary</h1>
+    <p class="dek">The words these pages use, in plain English.</p>
+    
+<h2>Pool</h2>
+<p>The Uniswap v4 market for two tokens. It has one hook address.</p>
+<h2>Hook</h2>
+<p>A contract the pool calls before and after swaps and liquidity changes. Talos's launch hooks are these contracts.</p>
+<h2>Hub</h2>
+<p>TalosHook. The hook address you store on a pool when you want several launch hooks to run together.</p>
+<h2>Module</h2>
+<p>A launch hook that has been pointed at the hub and listed in <code>createMarket</code>. The pool does not call it. The hub does.</p>
+<h2>Launch token</h2>
+<p>The token being launched. You pass its address to <code>createLaunch</code>. It has to be one of the pool's two currencies.</p>
+<h2>Quote token</h2>
+<p>The other currency. Buys of the launch token spend the quote token.</p>
+<h2>Exact input</h2>
+<p>The trader names how much they will spend. The output is whatever the pool returns. These hooks reject the other kind of swap, where the trader names the output.</p>
+<h2>Fee pip</h2>
+<p>Uniswap's fee unit. 1,000,000 is 100%. 3,000 is 0.30%. 10,000 is 1%.</p>
+<h2>Dynamic fee</h2>
+<p>A pool setting that lets the hook change the fee. Band, milestones, floor, decay, calm, pioneer seats, dump weight, and drawdown need it.</p>
+<h2>Trusted router</h2>
+<p>The contract allowed to tell a hook which wallet is trading. TraderRouter is that contract. The stock Uniswap router is not, because anyone could put someone else's address in the data.</p>
+<h2>Controller</h2>
+<p>The wallet that calls <code>createLaunch</code>. The same wallet has to initialize the pool. With <code>TalosLaunch.open</code>, that contract is the controller. It cannot change the parameters afterward.</p>
+<h2>attachHub</h2>
+<p>A one-time call by the wallet that deployed a module. It points that module at one hub. It is not part of every pool, and it is not how you add a rule to a pool that already exists.</p>
+<h2>Sqrt price</h2>
+<p>Uniswap's way of storing a price: the square root of token1 per token0, in a fixed-point number. Band width, the twap band, the floor line, and the drawdown band are all measured on this number, not on a dollar price.</p>
+
+    <a class="next" href="/docs/limits/"><span>Next</span><b>Limits</b><p>What these contracts do not promise.</p></a>
+  </article>
+</main>
+<footer class="foot">
+  <div><strong>Talos</strong><div><a href="https://taloshook.xyz">taloshook.xyz</a></div></div>
+  <nav><a href="/">Home</a><a href="/app/">App</a><a href="/docs/quick-start/">Quick start</a><a href="/admin/">Admin</a></nav>
+</footer>
+</body>
+</html>

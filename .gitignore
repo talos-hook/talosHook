@@ -8,8 +8,8 @@ out/
 /broadcast/*/5/
 /broadcast/**/dry-run/
 
-# Docs
-docs/
+# Foundry docs at the repo root. The site docs live in web/docs.
+/docs/
 
 # Dotenv file
 .env

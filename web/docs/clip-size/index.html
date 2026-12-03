@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clip size — Docs · Talos</title>
+  <meta name="description" content="One swap larger than the maximum reverts. It is not shrunk. The next swap can try again.">
+  <meta name="keywords" content="Talos, TalosHook, Uniswap v4, launch hook, Elysium, taloshook.xyz">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Talos">
+  <meta property="og:title" content="Clip size — Docs · Talos">
+  <meta property="og:description" content="One swap larger than the maximum reverts. It is not shrunk. The next swap can try again.">
+  <meta property="og:url" content="https://taloshook.xyz/docs/clip-size/">
+  <meta property="og:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:secure_url" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clip size — Docs · Talos">
+  <meta name="twitter:description" content="One swap larger than the maximum reverts. It is not shrunk. The next swap can try again.">
+  <meta name="twitter:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta name="twitter:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <link rel="canonical" href="https://taloshook.xyz/docs/clip-size/">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="blueprint">
+
+<header class="top">
+  <a class="brand" href="/">
+    <img src="/assets/logo.jpg" alt="" width="32" height="32">
+    Talos
+  </a>
+  <nav class="links">
+    <a href="/">Home</a>
+    <a href="/app/">App</a>
+    <a class="on" href="/docs/">Docs</a>
+  </nav>
+  <a class="btn solid" href="/app/">Launch App</a>
+</header>
+<main class="doc-layout">
+  <nav class="side"><p>Getting started</p><a class="" href="/docs/">What is Talos</a><a class="" href="/docs/why/">Why a hub</a><a class="" href="/docs/quick-start/">Quick start</a><a class="" href="/docs/networks/">Networks</a><p>The hooks</p><a class="" href="/docs/cohort-cap/">Cohort cap</a><a class="" href="/docs/conviction-lock/">Conviction lock</a><a class="" href="/docs/stabilizer/">Stabilizer rebate</a><a class="" href="/docs/floor/">Floor graduation</a><a class="" href="/docs/refill/">Refill budget</a><a class="" href="/docs/wave/">Wave schedule</a><a class="" href="/docs/split/">Split stream</a><a class="" href="/docs/band/">Band fee</a><a class="" href="/docs/milestone/">Milestone unlock</a><a class="" href="/docs/twap/">Twap guard</a><a class="" href="/docs/buyback/">Buyback</a><a class="" href="/docs/calm-fee/">Calm fee</a><a class="" href="/docs/pioneer/">Pioneer seats</a><a class="" href="/docs/dump-weight/">Dump weight</a><a class="" href="/docs/match-chest/">Match chest</a><a class="" href="/docs/block-quota/">Block quota</a><a class="" href="/docs/drawdown/">Drawdown fee</a><a class="" href="/docs/sell-delay/">Sell delay</a><a class="" href="/docs/decay-fee/">Decay fee</a><a class="on" href="/docs/clip-size/">Clip size</a><a class="" href="/docs/buyer-share/">Buyer share</a><a class="" href="/docs/circulation/">Circulation leash</a><p>Build</p><a class="" href="/docs/hub/">The hub</a><a class="" href="/docs/launch/">Launch a pool</a><a class="" href="/docs/integrate/">Integrate</a><p>Developers</p><a class="" href="/docs/choosing/">Choosing hooks</a><a class="" href="/docs/developers/">Developer guide</a><a class="" href="/docs/hook-data/">Hook data</a><a class="" href="/docs/gas/">Gas</a><a class="" href="/docs/new-module/">Write a module</a><p>Reference</p><a class="" href="/docs/glossary/">Glossary</a><a class="" href="/docs/limits/">Limits</a></nav>
+  <article class="doc">
+    <select class="doc-jump" aria-label="Docs pages" onchange="location.href=this.value"><option value="/docs/">What is Talos</option><option value="/docs/why/">Why a hub</option><option value="/docs/quick-start/">Quick start</option><option value="/docs/networks/">Networks</option><option value="/docs/cohort-cap/">Cohort cap</option><option value="/docs/conviction-lock/">Conviction lock</option><option value="/docs/stabilizer/">Stabilizer rebate</option><option value="/docs/floor/">Floor graduation</option><option value="/docs/refill/">Refill budget</option><option value="/docs/wave/">Wave schedule</option><option value="/docs/split/">Split stream</option><option value="/docs/band/">Band fee</option><option value="/docs/milestone/">Milestone unlock</option><option value="/docs/twap/">Twap guard</option><option value="/docs/buyback/">Buyback</option><option value="/docs/calm-fee/">Calm fee</option><option value="/docs/pioneer/">Pioneer seats</option><option value="/docs/dump-weight/">Dump weight</option><option value="/docs/match-chest/">Match chest</option><option value="/docs/block-quota/">Block quota</option><option value="/docs/drawdown/">Drawdown fee</option><option value="/docs/sell-delay/">Sell delay</option><option value="/docs/decay-fee/">Decay fee</option><option value="/docs/clip-size/" selected>Clip size</option><option value="/docs/buyer-share/">Buyer share</option><option value="/docs/circulation/">Circulation leash</option><option value="/docs/hub/">The hub</option><option value="/docs/launch/">Launch a pool</option><option value="/docs/integrate/">Integrate</option><option value="/docs/choosing/">Choosing hooks</option><option value="/docs/developers/">Developer guide</option><option value="/docs/hook-data/">Hook data</option><option value="/docs/gas/">Gas</option><option value="/docs/new-module/">Write a module</option><option value="/docs/glossary/">Glossary</option><option value="/docs/limits/">Limits</option></select>
+
+    <p class="kicker">02 · The hooks</p>
+    <h1>Clip size</h1>
+    <p class="dek">One swap larger than the maximum reverts. It is not shrunk. The next swap can try again.</p>
+    
+<p class="lead"><b>Clip size</b> reverts one swap that is larger than the maximum. It does not shrink the order, it does not remember the wallet, and it does not add trades together.</p>
+<h2>What a trader sees</h2>
+<p>A buy that spends more quote token than the buy clip reverts. A sell that spends more launch token than the sell clip reverts. A trade inside the clip goes through. The same wallet can trade again immediately, as long as each swap stays inside the clip.</p>
+<div class="call"><strong>Example</strong><p>The buy clip is 1 quote token and the sell clip is 1 launch token. A buy of 0.5 clears. A buy of 2 reverts. Two buys of 0.5, even from the same wallet in the same block, both clear. That is the opposite of the cohort cap, which adds a wallet's buys together.</p></div>
+<h2>What you set</h2>
+<ul>
+  <li>The largest quote-token input on a buy.</li>
+  <li>The largest launch-token input on a sell.</li>
+</ul>
+<p>Both clips have to be greater than zero. The check uses the amount the trader asked to spend, before the pool takes its own fee.</p>
+
+    <a class="next" href="/docs/buyer-share/"><span>Next</span><b>Buyer share</b><p>Sells pay a quote fee. The people who bought split that fee by what they spent.</p></a>
+  </article>
+</main>
+<footer class="foot">
+  <div><strong>Talos</strong><div><a href="https://taloshook.xyz">taloshook.xyz</a></div></div>
+  <nav><a href="/">Home</a><a href="/app/">App</a><a href="/docs/quick-start/">Quick start</a><a href="/admin/">Admin</a></nav>
+</footer>
+</body>
+</html>

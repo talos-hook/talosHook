@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choosing hooks — Docs · Talos</title>
+  <meta name="description" content="Pick the rule that matches the job. Do not stack five versions of the same job.">
+  <meta name="keywords" content="Talos, TalosHook, Uniswap v4, launch hook, Elysium, taloshook.xyz">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Talos">
+  <meta property="og:title" content="Choosing hooks — Docs · Talos">
+  <meta property="og:description" content="Pick the rule that matches the job. Do not stack five versions of the same job.">
+  <meta property="og:url" content="https://taloshook.xyz/docs/choosing/">
+  <meta property="og:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:secure_url" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Choosing hooks — Docs · Talos">
+  <meta name="twitter:description" content="Pick the rule that matches the job. Do not stack five versions of the same job.">
+  <meta name="twitter:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta name="twitter:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <link rel="canonical" href="https://taloshook.xyz/docs/choosing/">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="blueprint">
+
+<header class="top">
+  <a class="brand" href="/">
+    <img src="/assets/logo.jpg" alt="" width="32" height="32">
+    Talos
+  </a>
+  <nav class="links">
+    <a href="/">Home</a>
+    <a href="/app/">App</a>
+    <a class="on" href="/docs/">Docs</a>
+  </nav>
+  <a class="btn solid" href="/app/">Launch App</a>
+</header>
+<main class="doc-layout">
+  <nav class="side"><p>Getting started</p><a class="" href="/docs/">What is Talos</a><a class="" href="/docs/why/">Why a hub</a><a class="" href="/docs/quick-start/">Quick start</a><a class="" href="/docs/networks/">Networks</a><p>The hooks</p><a class="" href="/docs/cohort-cap/">Cohort cap</a><a class="" href="/docs/conviction-lock/">Conviction lock</a><a class="" href="/docs/stabilizer/">Stabilizer rebate</a><a class="" href="/docs/floor/">Floor graduation</a><a class="" href="/docs/refill/">Refill budget</a><a class="" href="/docs/wave/">Wave schedule</a><a class="" href="/docs/split/">Split stream</a><a class="" href="/docs/band/">Band fee</a><a class="" href="/docs/milestone/">Milestone unlock</a><a class="" href="/docs/twap/">Twap guard</a><a class="" href="/docs/buyback/">Buyback</a><a class="" href="/docs/calm-fee/">Calm fee</a><a class="" href="/docs/pioneer/">Pioneer seats</a><a class="" href="/docs/dump-weight/">Dump weight</a><a class="" href="/docs/match-chest/">Match chest</a><a class="" href="/docs/block-quota/">Block quota</a><a class="" href="/docs/drawdown/">Drawdown fee</a><a class="" href="/docs/sell-delay/">Sell delay</a><a class="" href="/docs/decay-fee/">Decay fee</a><a class="" href="/docs/clip-size/">Clip size</a><a class="" href="/docs/buyer-share/">Buyer share</a><a class="" href="/docs/circulation/">Circulation leash</a><p>Build</p><a class="" href="/docs/hub/">The hub</a><a class="" href="/docs/launch/">Launch a pool</a><a class="" href="/docs/integrate/">Integrate</a><p>Developers</p><a class="on" href="/docs/choosing/">Choosing hooks</a><a class="" href="/docs/developers/">Developer guide</a><a class="" href="/docs/hook-data/">Hook data</a><a class="" href="/docs/gas/">Gas</a><a class="" href="/docs/new-module/">Write a module</a><p>Reference</p><a class="" href="/docs/glossary/">Glossary</a><a class="" href="/docs/limits/">Limits</a></nav>
+  <article class="doc">
+    <select class="doc-jump" aria-label="Docs pages" onchange="location.href=this.value"><option value="/docs/">What is Talos</option><option value="/docs/why/">Why a hub</option><option value="/docs/quick-start/">Quick start</option><option value="/docs/networks/">Networks</option><option value="/docs/cohort-cap/">Cohort cap</option><option value="/docs/conviction-lock/">Conviction lock</option><option value="/docs/stabilizer/">Stabilizer rebate</option><option value="/docs/floor/">Floor graduation</option><option value="/docs/refill/">Refill budget</option><option value="/docs/wave/">Wave schedule</option><option value="/docs/split/">Split stream</option><option value="/docs/band/">Band fee</option><option value="/docs/milestone/">Milestone unlock</option><option value="/docs/twap/">Twap guard</option><option value="/docs/buyback/">Buyback</option><option value="/docs/calm-fee/">Calm fee</option><option value="/docs/pioneer/">Pioneer seats</option><option value="/docs/dump-weight/">Dump weight</option><option value="/docs/match-chest/">Match chest</option><option value="/docs/block-quota/">Block quota</option><option value="/docs/drawdown/">Drawdown fee</option><option value="/docs/sell-delay/">Sell delay</option><option value="/docs/decay-fee/">Decay fee</option><option value="/docs/clip-size/">Clip size</option><option value="/docs/buyer-share/">Buyer share</option><option value="/docs/circulation/">Circulation leash</option><option value="/docs/hub/">The hub</option><option value="/docs/launch/">Launch a pool</option><option value="/docs/integrate/">Integrate</option><option value="/docs/choosing/" selected>Choosing hooks</option><option value="/docs/developers/">Developer guide</option><option value="/docs/hook-data/">Hook data</option><option value="/docs/gas/">Gas</option><option value="/docs/new-module/">Write a module</option><option value="/docs/glossary/">Glossary</option><option value="/docs/limits/">Limits</option></select>
+
+    <p class="kicker">04 · Developers</p>
+    <h1>Choosing hooks</h1>
+    <p class="dek">Pick the rule that matches the job. Do not stack five versions of the same job.</p>
+    
+<p class="lead"><b>Each hook does one thing.</b> A launch that wants three things uses three hooks. A launch that stacks eight fee hooks still pays one fee: the highest one.</p>
+<h2>Match the job</h2>
+<ul>
+  <li><b>Stop one wallet from buying the float.</b> Cohort cap. It grows, then disappears. Sells are free of it.</li>
+  <li><b>Stop one giant swap.</b> Clip size. It is not a daily limit. The next swap can be the same size.</li>
+  <li><b>Stop the whole market from buying too much this block.</b> Block quota. Two wallets share one budget.</li>
+  <li><b>Give a wallet a buy allowance that refills.</b> Refill budget. This is the ongoing version of a cap.</li>
+  <li><b>Keep buys from outrunning sells.</b> Circulation. Bought tokens cannot pass sold tokens times your multiplier, plus a seed.</li>
+  <li><b>Open and close the buy side on a clock.</b> Wave. Sells stay open, so people can leave a closed window.</li>
+  <li><b>Stop a fresh buyer from dumping.</b> Sell delay. A wallet that never bought can still sell. A later buy resets the timer.</li>
+  <li><b>Charge someone who trades the same way twice quickly.</b> Stabilizer. The next opposite trade can claim the surcharge.</li>
+  <li><b>Pay the team from buys, split by weight.</b> Split stream. Up to four recipients. Shares must add to 100%.</li>
+  <li><b>Pay buyers for holding through sells.</b> Buyer share. Claiming cashes out points. It is not a balance that keeps growing after you claim.</li>
+  <li><b>Reward a buyer who locks.</b> Conviction lock. Longer lock, smaller creator fee. Tokens sit on the hook until claim.</li>
+  <li><b>Start expensive and get cheaper on a clock.</b> Decay fee. Sells pay the floor fee the whole time.</li>
+  <li><b>Get more expensive as price walks away from the open.</b> Band fee.</li>
+  <li><b>Get more expensive right after a buy, then cool.</b> Calm fee. The reheating buy pays the current fee. The next swap pays the hot one.</li>
+  <li><b>Keep a cheap fee for the first buyers.</b> Pioneer seats. Later wallets, and every sell, pay the public fee.</li>
+  <li><b>Charge more when a wallet sells a large share of what it bought.</b> Dump weight. A wallet that never bought pays the minimum.</li>
+  <li><b>Charge more after the launch token has fallen.</b> Drawdown fee. Buys pay the calm fee and move the anchor.</li>
+  <li><b>Lock sells, then cut the fee twice as volume arrives.</b> Milestones.</li>
+  <li><b>Lock sells through a price, then open the pool.</b> Floor graduation. The controller seeds the liquidity. Outside LPs join after graduation.</li>
+  <li><b>Stop a price from jumping away from a slow anchor.</b> Twap guard. The anchor does not follow every trade.</li>
+  <li><b>Add bonus tokens on a buy.</b> Match chest. You deposit the bonus tokens first. An empty chest does not block the trade.</li>
+  <li><b>Buy the launch token from the pool in one call.</b> Buyback. The sink is chosen once. Other hooks still see the swap.</li>
+</ul>
+<h2>Combinations that fight</h2>
+<ul>
+  <li><b>Several fee hooks.</b> Band, decay, calm, pioneer, dump weight, drawdown, milestones, and floor can all override the LP fee. The hub keeps the highest number. The others still run, so you pay their gas and only one fee lands. Pick one fee story.</li>
+  <li><b>Cohort, clip, quota, refill, and circulation together.</b> Each one can reject the buy for a different reason. That is correct if you want every gate. It is accidental if you copied a template. A buyer will not know which rule stopped them unless your interface reads the revert.</li>
+  <li><b>Wave plus buyback.</b> A buyback is a buy. A closed wave rejects it. Leave buyback off a pool whose wave is often closed, or accept that buybacks wait for the open window.</li>
+  <li><b>Floor plus outside liquidity.</b> Until graduation, only the floor hook may add or remove liquidity. Do not tell LPs they can join on day one.</li>
+  <li><b>Match chest plus a tight circulation leash.</b> The chest sends extra launch tokens to the buyer. The leash counts tokens that came out of the pool, not the bonus. They can coexist, but the bonus can make the circulating supply look larger than the leash.</li>
+</ul>
+<div class="call"><strong>A sensible first stack</strong><p>Wave, cohort cap, and one fee hook. That is a clock, a wallet cap, and a price for liquidity. Add sell delay if you care about instant dumps. Add buyback only if some contract will actually call it. Leave the rest off until you can explain the revert to a trader.</p></div>
+
+    <a class="next" href="/docs/developers/"><span>Next</span><b>Developer guide</b><p>How the contracts fit together, and the order of calls that produces a live pool.</p></a>
+  </article>
+</main>
+<footer class="foot">
+  <div><strong>Talos</strong><div><a href="https://taloshook.xyz">taloshook.xyz</a></div></div>
+  <nav><a href="/">Home</a><a href="/app/">App</a><a href="/docs/quick-start/">Quick start</a><a href="/admin/">Admin</a></nav>
+</footer>
+</body>
+</html>

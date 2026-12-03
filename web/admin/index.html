@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Talos</title>
+  <meta name="description" content="TalosHook is one Uniswap v4 hook that runs up to eight launch rules on a single pool. No protocol fee, no owner, and no key that can change a live pool.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="keywords" content="Talos, TalosHook, Uniswap v4, launch hook, Elysium, taloshook.xyz">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Talos">
+  <meta property="og:title" content="Talos — one pool hook for a launch">
+  <meta property="og:description" content="TalosHook is one Uniswap v4 hook that runs up to eight launch rules on a single pool. No protocol fee, no owner, and no key that can change a live pool.">
+  <meta property="og:url" content="https://taloshook.xyz/">
+  <meta property="og:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:secure_url" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Talos — one pool hook for a launch">
+  <meta name="twitter:description" content="TalosHook is one Uniswap v4 hook that runs up to eight launch rules on a single pool. No protocol fee, no owner, and no key that can change a live pool.">
+  <meta name="twitter:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <link rel="canonical" href="https://taloshook.xyz/">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="blueprint">
+  <header class="top">
+    <a class="brand" href="/">
+      <img src="/assets/logo.jpg" alt="" width="32" height="32">
+      Talos
+    </a>
+    <nav class="links">
+      <a href="/">Home</a>
+      <a href="/app/">App</a>
+      <a href="/docs/">Docs</a>
+    </nav>
+    <a class="btn solid" href="/">View site</a>
+  </header>
+
+  <section class="gate" id="gate">
+    <p class="kicker">Admin</p>
+    <h1>Sign in with the admin wallet.</h1>
+    <p class="lede">The only address that can open this page is the one in <code>ADMIN_ADDRESS</code> in the project <code>.env</code>. The signature proves you hold that wallet. It does not send a transaction.</p>
+    <button class="btn solid" type="button" id="signin" style="margin-top:18px">Sign in</button>
+    <p class="note" id="gate-note"></p>
+  </section>
+
+  <section class="admin-shell hidden" id="app">
+    <nav class="admin-nav" aria-label="Admin">
+      <button type="button" data-view="site" class="on">Site</button>
+      <button type="button" data-view="posts">Posts</button>
+      <button type="button" class="quiet" id="signout">Sign out</button>
+    </nav>
+    <div>
+      <article class="admin-card" id="view-site">
+        <h1>What the hero shows</h1>
+        <p class="lede">The contract address and the social links you save here appear on the landing page. Leave a field blank and that piece stays hidden.</p>
+        <form class="fields" id="site-form">
+          <label>Token symbol<input name="symbol" autocomplete="off" placeholder="TALOS"></label>
+          <label>Token contract<input name="token" autocomplete="off" spellcheck="false" placeholder="0x…"></label>
+          <label>X<input name="x" autocomplete="off" placeholder="https://x.com/talos"></label>
+          <label>GitHub<input name="github" autocomplete="off" placeholder="https://github.com/talos"></label>
+          <label>Discord<input name="discord" autocomplete="off" placeholder="https://discord.gg/talos"></label>
+          <label>Telegram<input name="telegram" autocomplete="off" placeholder="https://t.me/talos"></label>
+          <div class="row"><button class="btn solid" type="submit">Save</button><span class="note" id="site-note"></span></div>
+        </form>
+      </article>
+      <article class="admin-card hidden" id="view-posts">
+        <h1>Posts for X</h1>
+        <p class="lede">Two hundred drafts. Copy one, post it yourself, then mark it complete. Completed drafts leave the active list.</p>
+        <div class="tabs" id="post-tabs">
+          <button type="button" data-tab="active" class="on">Active</button>
+          <button type="button" data-tab="done">Completed</button>
+        </div>
+        <input class="search" id="post-search" type="search" placeholder="Search the drafts">
+        <div id="post-list"></div>
+      </article>
+    </div>
+  </section>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

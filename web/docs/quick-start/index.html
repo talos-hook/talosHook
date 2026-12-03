@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick start — Docs · Talos</title>
+  <meta name="description" content="Deploy, attach, register, then initialize. Do the last three in one transaction.">
+  <meta name="keywords" content="Talos, TalosHook, Uniswap v4, launch hook, Elysium, taloshook.xyz">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Talos">
+  <meta property="og:title" content="Quick start — Docs · Talos">
+  <meta property="og:description" content="Deploy, attach, register, then initialize. Do the last three in one transaction.">
+  <meta property="og:url" content="https://taloshook.xyz/docs/quick-start/">
+  <meta property="og:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:secure_url" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quick start — Docs · Talos">
+  <meta name="twitter:description" content="Deploy, attach, register, then initialize. Do the last three in one transaction.">
+  <meta name="twitter:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta name="twitter:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <link rel="canonical" href="https://taloshook.xyz/docs/quick-start/">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="blueprint">
+
+<header class="top">
+  <a class="brand" href="/">
+    <img src="/assets/logo.jpg" alt="" width="32" height="32">
+    Talos
+  </a>
+  <nav class="links">
+    <a href="/">Home</a>
+    <a href="/app/">App</a>
+    <a class="on" href="/docs/">Docs</a>
+  </nav>
+  <a class="btn solid" href="/app/">Launch App</a>
+</header>
+<main class="doc-layout">
+  <nav class="side"><p>Getting started</p><a class="" href="/docs/">What is Talos</a><a class="" href="/docs/why/">Why a hub</a><a class="on" href="/docs/quick-start/">Quick start</a><a class="" href="/docs/networks/">Networks</a><p>The hooks</p><a class="" href="/docs/cohort-cap/">Cohort cap</a><a class="" href="/docs/conviction-lock/">Conviction lock</a><a class="" href="/docs/stabilizer/">Stabilizer rebate</a><a class="" href="/docs/floor/">Floor graduation</a><a class="" href="/docs/refill/">Refill budget</a><a class="" href="/docs/wave/">Wave schedule</a><a class="" href="/docs/split/">Split stream</a><a class="" href="/docs/band/">Band fee</a><a class="" href="/docs/milestone/">Milestone unlock</a><a class="" href="/docs/twap/">Twap guard</a><a class="" href="/docs/buyback/">Buyback</a><a class="" href="/docs/calm-fee/">Calm fee</a><a class="" href="/docs/pioneer/">Pioneer seats</a><a class="" href="/docs/dump-weight/">Dump weight</a><a class="" href="/docs/match-chest/">Match chest</a><a class="" href="/docs/block-quota/">Block quota</a><a class="" href="/docs/drawdown/">Drawdown fee</a><a class="" href="/docs/sell-delay/">Sell delay</a><a class="" href="/docs/decay-fee/">Decay fee</a><a class="" href="/docs/clip-size/">Clip size</a><a class="" href="/docs/buyer-share/">Buyer share</a><a class="" href="/docs/circulation/">Circulation leash</a><p>Build</p><a class="" href="/docs/hub/">The hub</a><a class="" href="/docs/launch/">Launch a pool</a><a class="" href="/docs/integrate/">Integrate</a><p>Developers</p><a class="" href="/docs/choosing/">Choosing hooks</a><a class="" href="/docs/developers/">Developer guide</a><a class="" href="/docs/hook-data/">Hook data</a><a class="" href="/docs/gas/">Gas</a><a class="" href="/docs/new-module/">Write a module</a><p>Reference</p><a class="" href="/docs/glossary/">Glossary</a><a class="" href="/docs/limits/">Limits</a></nav>
+  <article class="doc">
+    <select class="doc-jump" aria-label="Docs pages" onchange="location.href=this.value"><option value="/docs/">What is Talos</option><option value="/docs/why/">Why a hub</option><option value="/docs/quick-start/" selected>Quick start</option><option value="/docs/networks/">Networks</option><option value="/docs/cohort-cap/">Cohort cap</option><option value="/docs/conviction-lock/">Conviction lock</option><option value="/docs/stabilizer/">Stabilizer rebate</option><option value="/docs/floor/">Floor graduation</option><option value="/docs/refill/">Refill budget</option><option value="/docs/wave/">Wave schedule</option><option value="/docs/split/">Split stream</option><option value="/docs/band/">Band fee</option><option value="/docs/milestone/">Milestone unlock</option><option value="/docs/twap/">Twap guard</option><option value="/docs/buyback/">Buyback</option><option value="/docs/calm-fee/">Calm fee</option><option value="/docs/pioneer/">Pioneer seats</option><option value="/docs/dump-weight/">Dump weight</option><option value="/docs/match-chest/">Match chest</option><option value="/docs/block-quota/">Block quota</option><option value="/docs/drawdown/">Drawdown fee</option><option value="/docs/sell-delay/">Sell delay</option><option value="/docs/decay-fee/">Decay fee</option><option value="/docs/clip-size/">Clip size</option><option value="/docs/buyer-share/">Buyer share</option><option value="/docs/circulation/">Circulation leash</option><option value="/docs/hub/">The hub</option><option value="/docs/launch/">Launch a pool</option><option value="/docs/integrate/">Integrate</option><option value="/docs/choosing/">Choosing hooks</option><option value="/docs/developers/">Developer guide</option><option value="/docs/hook-data/">Hook data</option><option value="/docs/gas/">Gas</option><option value="/docs/new-module/">Write a module</option><option value="/docs/glossary/">Glossary</option><option value="/docs/limits/">Limits</option></select>
+
+    <p class="kicker">01 · Getting started</p>
+    <h1>Quick start</h1>
+    <p class="dek">Deploy, attach, register, then initialize. Do the last three in one transaction.</p>
+    
+<p class="lead"><b>Five steps</b> stand between you and a pool. The last three should happen together, so nobody else can register your pool key first.</p>
+<ol>
+  <li>Deploy the hub and the hooks you want. Each address has to carry the permission flags for that contract. <code>script/00_DeployHooks.s.sol</code> mines those addresses.</li>
+  <li>Deploy TraderRouter against the same PoolManager. Traders should swap through it. It writes the real wallet into the swap data, so a cap or a budget sticks to the right person.</li>
+  <li>On each hook, the deployer calls <code>attachHub</code> once, with the hub's address.</li>
+  <li>The launch controller calls <code>createLaunch</code> on each hook. The pool key's hook field is the hub, not the individual hook. Then the same wallet calls <code>hub.createMarket</code> with the hooks in the order they should run.</li>
+  <li>That same wallet calls <code>initialize</code> on the PoolManager, then adds liquidity.</li>
+</ol>
+<h2>Using one hook by itself</h2>
+<p>Skip the hub. Put that hook in the pool key, call <code>createLaunch</code>, then initialize. You do not call <code>attachHub</code>.</p>
+<p>Once each module has called <code>attachHub</code>, <a href="/docs/integrate/"><code>TalosLaunch.open</code></a> runs create, register, and initialize in one transaction.</p>
+<div class="call"><strong>Who has to be the same wallet</strong><p>The account that calls <code>createLaunch</code> has to be the account that initializes the pool. For a stacked market, that same account calls <code>createMarket</code>. <code>TalosLaunch</code> is that account for the pools it opens. Registration is first-come for a given pool key. The full call order, hook data layout, and gas notes are in the <a href="/docs/developers/">developer guide</a>.</p></div>
+
+    <a class="next" href="/docs/networks/"><span>Next</span><b>Networks</b><p>The hooks fit any EVM chain with Uniswap v4. The first launch is Elysium.</p></a>
+  </article>
+</main>
+<footer class="foot">
+  <div><strong>Talos</strong><div><a href="https://taloshook.xyz">taloshook.xyz</a></div></div>
+  <nav><a href="/">Home</a><a href="/app/">App</a><a href="/docs/quick-start/">Quick start</a><a href="/admin/">Admin</a></nav>
+</footer>
+</body>
+</html>

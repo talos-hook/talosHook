@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gas — Docs · Talos</title>
+  <meta name="description" content="What a hook adds to a swap, and how to keep that smaller than the trade.">
+  <meta name="keywords" content="Talos, TalosHook, Uniswap v4, launch hook, Elysium, taloshook.xyz">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Talos">
+  <meta property="og:title" content="Gas — Docs · Talos">
+  <meta property="og:description" content="What a hook adds to a swap, and how to keep that smaller than the trade.">
+  <meta property="og:url" content="https://taloshook.xyz/docs/gas/">
+  <meta property="og:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:secure_url" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gas — Docs · Talos">
+  <meta name="twitter:description" content="What a hook adds to a swap, and how to keep that smaller than the trade.">
+  <meta name="twitter:image" content="https://taloshook.xyz/assets/plates/hero.jpg">
+  <meta name="twitter:image:alt" content="Bronze Talos on a colorful blueprint of a Roman forum">
+  <link rel="canonical" href="https://taloshook.xyz/docs/gas/">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="blueprint">
+
+<header class="top">
+  <a class="brand" href="/">
+    <img src="/assets/logo.jpg" alt="" width="32" height="32">
+    Talos
+  </a>
+  <nav class="links">
+    <a href="/">Home</a>
+    <a href="/app/">App</a>
+    <a class="on" href="/docs/">Docs</a>
+  </nav>
+  <a class="btn solid" href="/app/">Launch App</a>
+</header>
+<main class="doc-layout">
+  <nav class="side"><p>Getting started</p><a class="" href="/docs/">What is Talos</a><a class="" href="/docs/why/">Why a hub</a><a class="" href="/docs/quick-start/">Quick start</a><a class="" href="/docs/networks/">Networks</a><p>The hooks</p><a class="" href="/docs/cohort-cap/">Cohort cap</a><a class="" href="/docs/conviction-lock/">Conviction lock</a><a class="" href="/docs/stabilizer/">Stabilizer rebate</a><a class="" href="/docs/floor/">Floor graduation</a><a class="" href="/docs/refill/">Refill budget</a><a class="" href="/docs/wave/">Wave schedule</a><a class="" href="/docs/split/">Split stream</a><a class="" href="/docs/band/">Band fee</a><a class="" href="/docs/milestone/">Milestone unlock</a><a class="" href="/docs/twap/">Twap guard</a><a class="" href="/docs/buyback/">Buyback</a><a class="" href="/docs/calm-fee/">Calm fee</a><a class="" href="/docs/pioneer/">Pioneer seats</a><a class="" href="/docs/dump-weight/">Dump weight</a><a class="" href="/docs/match-chest/">Match chest</a><a class="" href="/docs/block-quota/">Block quota</a><a class="" href="/docs/drawdown/">Drawdown fee</a><a class="" href="/docs/sell-delay/">Sell delay</a><a class="" href="/docs/decay-fee/">Decay fee</a><a class="" href="/docs/clip-size/">Clip size</a><a class="" href="/docs/buyer-share/">Buyer share</a><a class="" href="/docs/circulation/">Circulation leash</a><p>Build</p><a class="" href="/docs/hub/">The hub</a><a class="" href="/docs/launch/">Launch a pool</a><a class="" href="/docs/integrate/">Integrate</a><p>Developers</p><a class="" href="/docs/choosing/">Choosing hooks</a><a class="" href="/docs/developers/">Developer guide</a><a class="" href="/docs/hook-data/">Hook data</a><a class="on" href="/docs/gas/">Gas</a><a class="" href="/docs/new-module/">Write a module</a><p>Reference</p><a class="" href="/docs/glossary/">Glossary</a><a class="" href="/docs/limits/">Limits</a></nav>
+  <article class="doc">
+    <select class="doc-jump" aria-label="Docs pages" onchange="location.href=this.value"><option value="/docs/">What is Talos</option><option value="/docs/why/">Why a hub</option><option value="/docs/quick-start/">Quick start</option><option value="/docs/networks/">Networks</option><option value="/docs/cohort-cap/">Cohort cap</option><option value="/docs/conviction-lock/">Conviction lock</option><option value="/docs/stabilizer/">Stabilizer rebate</option><option value="/docs/floor/">Floor graduation</option><option value="/docs/refill/">Refill budget</option><option value="/docs/wave/">Wave schedule</option><option value="/docs/split/">Split stream</option><option value="/docs/band/">Band fee</option><option value="/docs/milestone/">Milestone unlock</option><option value="/docs/twap/">Twap guard</option><option value="/docs/buyback/">Buyback</option><option value="/docs/calm-fee/">Calm fee</option><option value="/docs/pioneer/">Pioneer seats</option><option value="/docs/dump-weight/">Dump weight</option><option value="/docs/match-chest/">Match chest</option><option value="/docs/block-quota/">Block quota</option><option value="/docs/drawdown/">Drawdown fee</option><option value="/docs/sell-delay/">Sell delay</option><option value="/docs/decay-fee/">Decay fee</option><option value="/docs/clip-size/">Clip size</option><option value="/docs/buyer-share/">Buyer share</option><option value="/docs/circulation/">Circulation leash</option><option value="/docs/hub/">The hub</option><option value="/docs/launch/">Launch a pool</option><option value="/docs/integrate/">Integrate</option><option value="/docs/choosing/">Choosing hooks</option><option value="/docs/developers/">Developer guide</option><option value="/docs/hook-data/">Hook data</option><option value="/docs/gas/" selected>Gas</option><option value="/docs/new-module/">Write a module</option><option value="/docs/glossary/">Glossary</option><option value="/docs/limits/">Limits</option></select>
+
+    <p class="kicker">04 · Developers</p>
+    <h1>Gas</h1>
+    <p class="dek">What a hook adds to a swap, and how to keep that smaller than the trade.</p>
+    
+<p class="lead"><b>The pool swap is the expensive part.</b> A hook should add a few storage reads and, only when the rule requires it, one storage write. It should not add a write that the trade did not need.</p>
+<h2>What every swap already pays</h2>
+<p>An exact-input ERC-20 swap pays for the pool math, two token transfers, and the router's unlock. That cost is there with or without Talos. Native ETH is not supported, so you do not also pay a WETH wrap inside these contracts. Wrap first, if you must.</p>
+<h2>What the hub adds</h2>
+<p>Each module that opted into a callback is one external call. A hook with only <code>beforeSwap</code> is one call. A hook with <code>beforeSwap</code> and <code>afterSwap</code> is two. Eight modules that all use both is sixteen calls. Calls are hundreds of gas each once the contract is warm, plus whatever the module itself writes.</p>
+<p>The hub's pull counter and the router's reentrancy guard use transient storage. They last for the transaction and do not cost a permanent storage write on every trade. Clearing them at the end of the call still matters: transient data survives until the transaction ends, so a later call in the same transaction must not see a stale pull lock.</p>
+<h2>What actually costs</h2>
+<ul>
+  <li><b>A new storage slot</b> is the costly write, on the order of 20,000 gas the first time and far less when the slot is already warm or is reset to zero. Cohort, sell delay, conviction, buyer share, refill, pioneer seats, and dump weight write a slot the first time a wallet trades. Stabilizer writes a claim balance only when a counter-trade accrues a rebate. That is the rule. Do not add a second write that records the same fact.</li>
+  <li><b>Fee hooks that only return a number</b> are the cheap ones: decay, band, clip, and wave. They read configuration and revert or return. They do not pay a wallet slot.</li>
+  <li><b>Calm, milestone, floor, drawdown, and circulation</b> write market-wide state, not a slot per wallet. One warm write per swap, not one per trader.</li>
+  <li><b>Match chest</b> adds an ERC-20 transfer from the hook to the buyer when the chest has inventory. Budget for that transfer. An empty chest skips it.</li>
+  <li><b>Buyback</b> is a full swap. Use it when the quote amount is large next to gas. On a cheap chain the bar is low. Do not buy back dust on an expensive chain.</li>
+  <li><b>Several fee overrides</b> all execute. Only the highest number is charged. You pay every module's gas for one fee. Stack one fee hook.</li>
+</ul>
+<h2>A practical stack</h2>
+<p>Wave, cohort, and one fee hook is three modules. A first-time buyer pays the cohort's new slot once. Later buys from that wallet update a warm slot. A sell that the cohort ignores does not write the cap. If a trade is so small that even one warm write dominates its value, the trade is dust. Do not design the hook around dust, and do not invite dust with a stack of eight writers.</p>
+<div class="call"><strong>Measured against the tests</strong><p>The forge suite checks behavior, not a gas snapshot in these pages. Before a launch, run <code>forge test --gas-report</code> on the stack you will actually register and compare that overhead with the smallest swap you are willing to accept. A report from a different stack is not your number.</p></div>
+
+    <a class="next" href="/docs/new-module/"><span>Next</span><b>Write a module</b><p>The smallest contract that can join a stack, and the mistakes that unbalance the pool.</p></a>
+  </article>
+</main>
+<footer class="foot">
+  <div><strong>Talos</strong><div><a href="https://taloshook.xyz">taloshook.xyz</a></div></div>
+  <nav><a href="/">Home</a><a href="/app/">App</a><a href="/docs/quick-start/">Quick start</a><a href="/admin/">Admin</a></nav>
+</footer>
+</body>
+</html>
