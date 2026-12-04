@@ -16,8 +16,10 @@ import {HookFlags} from "../libraries/HookFlags.sol";
 /// A wallet starts with `capacity`. Each block adds `refillPerBlock`, capped at `capacity`.
 /// A zero refill rate is a one-shot allocation. Sells do not spend budget.
 ///
-/// Buys pay `fee` on the launch-token output. The extra hookData word is an optional
-/// referrer address. On that wallet's first buy, the referrer receives `referralCut`
+/// Buys pay `fee` on the launch-token output. The referrer is an address in the hook data.
+/// One payload word is the referrer. Two payload words are a lock duration, then the referrer,
+/// so this hook can sit next to conviction lock. A value that fits in `uint32` is a lock length,
+/// not an address, and is not paid. On the wallet's first buy the referrer receives `referralCut`
 /// of the fee and the treasury receives the rest. Later buys pay the treasury in full.
 contract RefillBudgetHook is LaunchHook {
     error BudgetExceeded(uint256 spent, uint256 available);
@@ -110,7 +112,8 @@ contract RefillBudgetHook is LaunchHook {
         uint256 feeAmount = output * budget.fee / FEE_DENOMINATOR;
         uint256 referralAmount;
         if (feeAmount != 0 && !hasBought[id][trader]) {
-            address referrer = address(uint160(_payloadWord(config, sender, hookData)));
+            uint256 wordIndex = _payloadWordCount(config, sender, hookData) >= 2 ? 1 : 0;
+            address referrer = _asReferrer(_payloadWordAt(config, sender, hookData, wordIndex));
             if (referrer != address(0) && referrer != trader) {
                 referralAmount = feeAmount * budget.referralCut / FEE_DENOMINATOR;
                 _take(_output(key, params.zeroForOne), referrer, referralAmount);
@@ -120,6 +123,12 @@ contract RefillBudgetHook is LaunchHook {
         hasBought[id][trader] = true;
         _take(_output(key, params.zeroForOne), budget.treasury, feeAmount - referralAmount);
         return (AFTER_SWAP_SELECTOR, _asHookDelta(feeAmount));
+    }
+
+    /// @dev Lock durations fit in uint32. Paying `address(lockBlocks)` would send the fee to a low address.
+    function _asReferrer(uint256 word) internal pure returns (address) {
+        if (word <= type(uint32).max || word > type(uint160).max) return address(0);
+        return address(uint160(word));
     }
 
     function _available(PoolId id, address trader) internal view returns (uint256) {

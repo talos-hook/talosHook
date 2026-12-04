@@ -74,6 +74,21 @@ contract RefillBudgetHookTest is LaunchFixture {
         assertGt(currency1.balanceOf(treasury), treasuryMid);
     }
 
+    function test_aLockSizedWordIsNotPaidAsAReferral() public {
+        _open();
+        uint256 treasuryBefore = currency1.balanceOf(treasury);
+        _buy(0.4 ether, abi.encode(uint256(100)));
+        assertGt(currency1.balanceOf(treasury), treasuryBefore);
+        assertEq(currency1.balanceOf(address(uint160(100))), 0);
+    }
+
+    function test_twoWordsUseTheSecondAsTheReferrer() public {
+        _open();
+        uint256 referrerBefore = currency1.balanceOf(referrer);
+        _buy(0.4 ether, abi.encode(uint256(0), referrer));
+        assertGt(currency1.balanceOf(referrer), referrerBefore);
+    }
+
     function test_sellsDoNotSpendBudget() public {
         _open();
         _sell(1 ether, "");

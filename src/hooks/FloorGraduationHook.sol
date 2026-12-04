@@ -23,9 +23,10 @@ import {PoolSettle} from "../libraries/PoolSettle.sol";
 /// - the LP fee is `launchFee`
 /// - nobody but this hook can add or remove liquidity
 ///
-/// The controller funds the opening position with `seed`. Buying the launch token
-/// accumulates quote spent. At `graduationQuoteVolume` the limit lifts, the LP fee
-/// becomes `matureFee`, and outside LPs can join. The controller can then `reclaimSeed`.
+/// The sponsor funds the opening position with `seed`. An empty sponsor is the controller.
+/// Buying the launch token accumulates quote spent. At `graduationQuoteVolume` the limit
+/// lifts, the LP fee becomes `matureFee`, and outside LPs can join. The sponsor can then
+/// `reclaimSeed`.
 ///
 /// Price limit, as sqrtPriceX96 = sqrt(token1 / token0):
 /// - launch token is currency1: sells cannot push sqrtPrice above the limit
@@ -53,6 +54,7 @@ contract FloorGraduationHook is LaunchHook, IUnlockCallback {
         uint24 matureFee;
         uint256 graduationQuoteVolume;
         uint160 limitSqrtPriceX96;
+        address sponsor;
     }
 
     struct FloorState {
@@ -64,6 +66,7 @@ contract FloorGraduationHook is LaunchHook, IUnlockCallback {
         bool graduated;
         bool seeded;
         bool reclaimed;
+        address sponsor;
         int24 tickLower;
         int24 tickUpper;
         bytes32 salt;
@@ -110,6 +113,7 @@ contract FloorGraduationHook is LaunchHook, IUnlockCallback {
             graduated: false,
             seeded: false,
             reclaimed: false,
+            sponsor: params.sponsor == address(0) ? msg.sender : params.sponsor,
             tickLower: 0,
             tickUpper: 0,
             salt: bytes32(0),
@@ -118,11 +122,13 @@ contract FloorGraduationHook is LaunchHook, IUnlockCallback {
         });
     }
 
-    /// @notice Add the opening position. Tokens are pulled from the controller, who must approve this hook.
+    /// @notice Add the opening position. Tokens are pulled from the sponsor, who must approve this hook.
+    /// @dev The sponsor defaults to the controller. Name a wallet when `TalosLaunch` is the controller,
+    /// because that contract cannot call `seed` or `reclaimSeed` after it returns.
     function seed(PoolKey calldata key, int24 tickLower, int24 tickUpper, uint128 liquidity, bytes32 salt) external {
-        LaunchConfig storage config = _load(key);
-        if (msg.sender != config.controller) revert NotController();
+        _load(key);
         FloorState storage state = floors[key.toId()];
+        if (msg.sender != state.sponsor) revert NotController();
         if (state.seeded) revert AlreadySeeded();
         if (liquidity == 0 || liquidity > uint128(type(int128).max)) revert InvalidConfig();
 
@@ -136,11 +142,11 @@ contract FloorGraduationHook is LaunchHook, IUnlockCallback {
         emit Seeded(key.toId(), tickLower, tickUpper, liquidity);
     }
 
-    /// @notice Return the seeded position to the controller. Only after graduation.
+    /// @notice Return the seeded position to the sponsor. Only after graduation.
     function reclaimSeed(PoolKey calldata key) external {
-        LaunchConfig storage config = _load(key);
-        if (msg.sender != config.controller) revert NotController();
+        _load(key);
         FloorState storage state = floors[key.toId()];
+        if (msg.sender != state.sponsor) revert NotController();
         if (!state.graduated) revert StillLaunching();
         if (!state.seeded || state.reclaimed) revert NotSeeded();
 
@@ -168,9 +174,9 @@ contract FloorGraduationHook is LaunchHook, IUnlockCallback {
             ""
         );
 
-        address controller = launches[key.toId()].controller;
-        PoolSettle.settle(poolManager, key.currency0, delta.amount0(), controller);
-        PoolSettle.settle(poolManager, key.currency1, delta.amount1(), controller);
+        address sponsor = floors[key.toId()].sponsor;
+        PoolSettle.settle(poolManager, key.currency0, delta.amount0(), sponsor);
+        PoolSettle.settle(poolManager, key.currency1, delta.amount1(), sponsor);
         return "";
     }
 

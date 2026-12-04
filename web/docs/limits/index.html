@@ -57,7 +57,7 @@
   <li>A module cannot return a custom before-swap delta through the hub.</li>
   <li>A module can pull tokens or relay a fee only while the hub is inside that module's callback for the pool being swapped. A pull has to be the swap's output token. A direct call reverts. A module you chose can still take what its own callback is allowed to take.</li>
   <li>Wallet caps and budgets follow the address the trusted router pins. They do not look at <code>tx.origin</code>.</li>
-  <li>Conviction locks, stabilizer rebates, and buyer-share pots sit on the module, including when the pool's hook is the hub. <code>claim</code> and <code>claimRebate</code> work in both setups. Floor seed liquidity sits on the floor hook until the controller reclaims it.</li>
+  <li>Conviction locks, stabilizer rebates, and buyer-share pots sit on the module, including when the pool's hook is the hub. <code>claim</code> and <code>claimRebate</code> work in both setups. Floor seed liquidity sits on the floor hook until the sponsor reclaims it. An empty sponsor is the controller.</li>
   <li>Nothing here is a promise that a similar idea has never been deployed. Audit the exact parameters you ship.</li>
 </ul>
 

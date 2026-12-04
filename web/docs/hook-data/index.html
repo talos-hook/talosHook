@@ -53,7 +53,7 @@
 <p>TraderRouter packs <code>hookData</code> as <code>abi.encodePacked(bytes32 trader, extra)</code>.</p>
 <ul>
   <li><b>Word 0, bytes 0–31.</b> The trader, as <code>bytes32(uint256(uint160(trader)))</code>. This is the wallet that called <code>swapExactInput</code>. Hooks read it only when <code>msg.sender</code> is the trusted router stored at registration.</li>
-  <li><b>The extra bytes.</b> Whatever you passed as <code>extra</code>. Conviction lock reads the next 32 bytes as the lock duration in blocks. Refill budget reads the next 32 bytes as a referrer address, and only on that wallet's first buy. Stabilizer does not read this word. If the word is missing, the hook treats it as zero: no lock, no referrer.</li>
+  <li><b>The extra bytes.</b> Whatever you passed as <code>extra</code>. With one 32-byte word, conviction lock reads a lock duration and refill budget reads a referrer. With two words, the first is the lock and the second is the referrer, so the two hooks can share a pool. A value that fits in 32 bits is a lock length, and refill will not pay it to <code>address(that number)</code>. Stabilizer does not read these words. A missing word is zero: no lock, no referrer.</li>
 </ul>
 <p>If the caller is not the trusted router, word 0 is ignored and the trader is <code>msg.sender</code>. The payload word, if any, is then the first 32 bytes instead of the second. A launchpad that swaps from its own contract, and names that contract as the trusted router, must pack the bytes the same way. If it does not, every user of that contract shares one cap.</p>
 <h2>swapExactInput</h2>
@@ -62,7 +62,8 @@
     zeroForOne,
     amountIn,
     amountOutMin,
-    extra,      // empty, or abi.encode(lockBlocks), or abi.encode(referrer)
+    extra,      // empty, abi.encode(lockBlocks), abi.encode(referrer),
+                // or abi.encode(lockBlocks, referrer) when both hooks are on the pool
     deadline
 );</pre>
 <p style="margin-top:14px"><code>zeroForOne</code> is true when the trader spends currency0. If the launch token is currency1, a buy is <code>zeroForOne = true</code>. If the launch token is currency0, a buy is <code>zeroForOne = false</code>. The router pulls the input from the caller and sends the output to the caller. The caller must approve the router for the input token. Native ETH is rejected.</p>

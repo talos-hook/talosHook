@@ -50,7 +50,7 @@
     
 <p class="lead"><b>Buyback</b> is one call. There is no stored budget, no oracle, no keeper, and no protocol fee.</p>
 <h2>What a caller sees</h2>
-<p>A wallet or a contract approves this hook for the quote token and calls <code>buyback</code> with an amount and a minimum number of launch tokens. The hook swaps through the pool. The caller pays their own quote token. The sink receives the launch tokens. If the swap would return less than the minimum, it reverts and the quote stays with the caller.</p>
+<p>A wallet or a contract approves this hook for the quote token and calls <code>buyback</code> with an amount and a minimum number of launch tokens. The hook swaps through the pool. The caller pays their own quote token. The sink receives the launch tokens. If a match chest is on the same pool, the bonus that chest sends to the swapping address is forwarded to the sink as well. If the swap would return less than the minimum, it reverts and the quote stays with the caller. The minimum is the pool output, before that bonus.</p>
 <div class="call"><strong>The sink is chosen once</strong><p>The launch names the sink at registration. Nobody can change it later. A buyback is a real buy, so the other hooks on the hub still apply. If wave schedule is on the same pool and the window is closed, the buyback reverts with every other buy.</p></div>
 <h2>What you set</h2>
 <ul>

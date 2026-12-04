@@ -56,6 +56,14 @@ def write_json(path: Path, data) -> None:
     tmp.replace(path)
 
 
+def sign_in_message(nonce: str) -> str:
+    return (
+        "Sign in to Talos admin\n"
+        f"Nonce: {nonce}\n"
+        "This signature does not spend funds or approve a token."
+    )
+
+
 def clean(store: dict[str, float]) -> None:
     now = time.time()
     for key, expiry in list(store.items()):
@@ -129,8 +137,11 @@ class Handler(SimpleHTTPRequestHandler):
         self._json({"error": "Unknown route."}, 404)
 
     def _body(self) -> dict:
-        length = int(self.headers.get("Content-Length", "0") or 0)
-        if length > 100_000:
+        try:
+            length = int(self.headers.get("Content-Length", "0") or 0)
+        except ValueError:
+            return {}
+        if length < 0 or length > 100_000:
             return {}
         raw = self.rfile.read(length) if length else b"{}"
         try:
@@ -175,12 +186,7 @@ class Handler(SimpleHTTPRequestHandler):
             return
         nonce = secrets.token_hex(16)
         nonces[nonce] = time.time() + NONCE_SECONDS
-        message = (
-            "Sign in to Talos admin\n"
-            f"Nonce: {nonce}\n"
-            "This signature does not spend funds or approve a token."
-        )
-        self._json({"message": message})
+        self._json({"message": sign_in_message(nonce)})
 
     def _login(self) -> None:
         expected = admin_address()
@@ -200,15 +206,16 @@ class Handler(SimpleHTTPRequestHandler):
             if line.startswith("Nonce: "):
                 nonce = line.split(" ", 1)[1].strip()
         clean(nonces)
-        if nonce not in nonces:
+        if nonce not in nonces or message != sign_in_message(nonce):
+            nonces.pop(nonce, None)
             self._json({"error": "That sign-in expired. Try again."}, 401)
             return
+        nonces.pop(nonce, None)
         try:
             recovered = Account.recover_message(encode_defunct(text=message), signature=signature).lower()
         except Exception:
             self._json({"error": "The signature could not be checked."}, 401)
             return
-        nonces.pop(nonce, None)
         if recovered != expected or address != expected:
             self._json({"error": "This wallet is not the admin."}, 403)
             return

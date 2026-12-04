@@ -136,15 +136,33 @@ abstract contract LaunchHook is BaseHook {
         return sender;
     }
 
-    /// @dev Second hookData word when the trusted router is the caller, otherwise the first word.
+    /// @dev Payload words sit after the router-pinned trader. Callers that are not the router start at byte 0.
     function _payloadWord(LaunchConfig storage config, address sender, bytes calldata hookData)
+        internal
+        view
+        returns (uint256)
+    {
+        return _payloadWordAt(config, sender, hookData, 0);
+    }
+
+    function _payloadWordCount(LaunchConfig storage config, address sender, bytes calldata hookData)
+        internal
+        view
+        returns (uint256)
+    {
+        uint256 offset = sender == config.trustedRouter ? 32 : 0;
+        if (hookData.length <= offset) return 0;
+        return (hookData.length - offset) / 32;
+    }
+
+    function _payloadWordAt(LaunchConfig storage config, address sender, bytes calldata hookData, uint256 index)
         internal
         view
         returns (uint256 word)
     {
-        uint256 offset = sender == config.trustedRouter ? 32 : 0;
-        if (hookData.length < offset + 32) return 0;
-        word = uint256(bytes32(hookData[offset:offset + 32]));
+        uint256 start = (sender == config.trustedRouter ? 32 : 0) + index * 32;
+        if (hookData.length < start + 32) return 0;
+        word = uint256(bytes32(hookData[start:start + 32]));
     }
 
     function _output(PoolKey calldata key, bool zeroForOne) internal pure returns (Currency) {

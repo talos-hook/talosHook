@@ -42,6 +42,7 @@ contract TalosHook is BaseHook {
     error ExactOutputUnsupported();
     error DeltaTooLarge();
     error WrongCurrency();
+    error TakesExceedOutput();
 
     event MarketCreated(PoolId indexed id, address indexed controller, uint8 modules);
 
@@ -198,6 +199,9 @@ contract TalosHook is BaseHook {
         pulling = false;
         pulled = 0;
         if (took > uint256(uint128(type(int128).max))) revert DeltaTooLarge();
+        int128 raw = params.zeroForOne ? delta.amount1() : delta.amount0();
+        uint256 output = raw > 0 ? uint256(uint128(raw)) : 0;
+        if (took > output) revert TakesExceedOutput();
         return (BaseHook.afterSwap.selector, int128(uint128(took)));
     }
 

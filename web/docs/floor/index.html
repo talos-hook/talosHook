@@ -56,7 +56,7 @@
 <ul>
   <li>The launch fee, the mature fee, and the quote volume that graduates the pool.</li>
   <li>The price line.</li>
-  <li>A seed position, funded by the controller, which the controller can take back after graduation.</li>
+  <li>A seed position. The sponsor funds it and can take it back after graduation. Leave the sponsor empty and it is the controller. When TalosLaunch opens the pool, name a wallet, because that launcher cannot call seed after it returns.</li>
 </ul>
 <p>This pool has to be created with a dynamic fee. The hook sets the fee itself.</p>
 

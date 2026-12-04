@@ -6,6 +6,7 @@ import {TickMath} from "@uniswap/v4-core/src/libraries/TickMath.sol";
 import {IUnlockCallback} from "@uniswap/v4-core/src/interfaces/callback/IUnlockCallback.sol";
 import {IPoolManager} from "@uniswap/v4-core/src/interfaces/IPoolManager.sol";
 import {BalanceDelta} from "@uniswap/v4-core/src/types/BalanceDelta.sol";
+import {Currency} from "@uniswap/v4-core/src/types/Currency.sol";
 import {PoolId} from "@uniswap/v4-core/src/types/PoolId.sol";
 import {PoolKey} from "@uniswap/v4-core/src/types/PoolKey.sol";
 import {SwapParams} from "@uniswap/v4-core/src/types/PoolOperation.sol";
@@ -74,6 +75,8 @@ contract BuybackHook is LaunchHook, IUnlockCallback {
             = abi.decode(data, (address, PoolKey, uint256, uint256, address, bool));
 
         bool zeroForOne = !launchIsCurrency0;
+        Currency launchCurrency = launchIsCurrency0 ? key.currency0 : key.currency1;
+        uint256 beforeBalance = launchCurrency.balanceOf(address(this));
         BalanceDelta delta = poolManager.swap(
             key,
             SwapParams({
@@ -93,6 +96,11 @@ contract BuybackHook is LaunchHook, IUnlockCallback {
         address currency1To = launchIsCurrency0 ? payer : sink;
         PoolSettle.settle(poolManager, key.currency0, delta.amount0(), currency0To);
         PoolSettle.settle(poolManager, key.currency1, delta.amount1(), currency1To);
+
+        // Match chest pays the swapping address. A buyback's swapper is this contract, so forward
+        // those tokens to the sink instead of leaving them here.
+        uint256 matched = launchCurrency.balanceOf(address(this)) - beforeBalance;
+        if (matched != 0) launchCurrency.transfer(sink, matched);
 
         emit Buyback(key.toId(), payer, sink, quoteIn, launchOut);
         return abi.encode(launchOut);

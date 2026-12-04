@@ -55,13 +55,13 @@
   <li><code>createLaunch</code> on every module, from the launch controller. The pool key uses the hub as <code>hooks</code>.</li>
   <li><code>hub.createMarket(key, modules)</code> from that same controller. The array is the run order.</li>
   <li><code>PoolManager.initialize</code> from that same controller.</li>
-  <li>Add liquidity. For the floor hook, the controller calls <code>seed</code> instead, and approves the hook for both tokens.</li>
+  <li>Add liquidity. For the floor hook, the sponsor calls <code>seed</code> instead, and approves the hook for both tokens. An empty sponsor is the controller.</li>
 </ol>
 <h2>Single hook</h2>
 <p>Leave the hub out. The pool key's hook is the module. Call <code>createLaunch</code>, then initialize, from the same wallet.</p>
 <div class="call"><strong>Dynamic fee</strong><p>Band fee, milestone unlock, floor graduation, decay fee, calm fee, pioneer seats, dump weight, and drawdown fee set the pool fee themselves. Create those pools with the dynamic fee flag. A static fee is fine for a stack that does not include them.</p></div>
 <h2>Traders</h2>
-<p>Send swaps through TraderRouter. It puts the trader's address in the first word of the hook data. A lock length or a referrer goes in the second word. The hooks ignore a trader address that comes from anyone other than the router you named.</p>
+<p>Send swaps through TraderRouter. It puts the trader's address in the first word of the hook data. A lock length or a referrer goes in the next word. When a pool uses both, the lock is the first of those and the referrer is the second. The hooks ignore a trader address that comes from anyone other than the router you named.</p>
 
     <a class="next" href="/docs/integrate/"><span>Next</span><b>Integrate</b><p>The calls a launchpad makes, in the order the contracts expect.</p></a>
   </article>

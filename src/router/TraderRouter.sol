@@ -29,7 +29,8 @@ contract TraderRouter is IUnlockCallback {
         poolManager = manager;
     }
 
-    /// @param extra Packed after the trader word. Hooks read a lock duration or referrer from it.
+    /// @param extra Packed after the trader word. One word is a lock duration or a referrer.
+    /// Two words are the lock duration, then the referrer.
     function swapExactInput(
         PoolKey calldata key,
         bool zeroForOne,

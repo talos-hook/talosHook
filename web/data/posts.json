@@ -177,7 +177,7 @@
   },
   {
     "id": "p045",
-    "text": "Floor graduation is a price limit that stays up until buyers have spent enough quote. While the launch is open, a sell that would push the sqrt price through the limit reverts, the LP fee is the launch fee, and nobody but the hook can add or remove liquidity. Buys accumulate the quote they spent. When that volume reaches the graduation number, the limit lifts, the fee becomes the mature fee, and outside liquidity can join. The controller can then reclaim the seed position. There is no clock. Volume is the switch."
+    "text": "Floor graduation is a price limit that stays up until buyers have spent enough quote. While the launch is open, a sell that would push the sqrt price through the limit reverts, the LP fee is the launch fee, and nobody but the hook can add or remove liquidity. Buys accumulate the quote they spent. When that volume reaches the graduation number, the limit lifts, the fee becomes the mature fee, and outside liquidity can join. The sponsor can then reclaim the seed position. An empty sponsor is the controller. There is no clock. Volume is the switch."
   },
   {
     "id": "p046",
@@ -185,7 +185,7 @@
   },
   {
     "id": "p047",
-    "text": "The opening liquidity is a seed the controller adds through the hook, from tokens the controller has approved. Until graduation, a normal liquidity transaction reverts. That is the hook keeping the book where the launch put it. It is also a concentration of trust in the seed. Say who seeded, how much, and that the position can be reclaimed only after graduation, by the controller, and not before. A seed you describe as burned, when reclaim exists, is a sentence you will have to walk back."
+    "text": "The opening liquidity is a seed the sponsor adds through the hook, from tokens the sponsor has approved. An empty sponsor is the controller. Until graduation, a normal liquidity transaction reverts. That is the hook keeping the book where the launch put it. It is also a concentration of trust in the seed. Say who seeded, how much, and that the position can be reclaimed only after graduation, by the sponsor, and not before. A seed you describe as burned, when reclaim exists, is a sentence you will have to walk back."
   },
   {
     "id": "p048",
@@ -201,7 +201,7 @@
   },
   {
     "id": "p051",
-    "text": "Once the pool graduates, the limit is gone and it does not come back. A later dump is a later dump. The mature fee stays what this hook asks for. The controller may reclaim the seed after that, which pulls the opening position out and can move the price if it was a large part of the book. If you intend to reclaim, say so before people trade against that liquidity. If you do not intend to reclaim, the function still exists. The honest post mentions it."
+    "text": "Once the pool graduates, the limit is gone and it does not come back. A later dump is a later dump. The mature fee stays what this hook asks for. The sponsor may reclaim the seed after that, which pulls the opening position out and can move the price if it was a large part of the book. An empty sponsor is the controller. If you intend to reclaim, say so before people trade against that liquidity. If you do not intend to reclaim, the function still exists. The honest post mentions it."
   },
   {
     "id": "p052",
@@ -825,7 +825,7 @@
   },
   {
     "id": "p207",
-    "text": "Liquidity is still your job. Floor graduation is the exception that proves it: until the quote volume graduates, only the hook can add or remove liquidity, and the controller seeds that position and may reclaim it afterwards. Every other hook leaves the book to you. A perfect stack on an empty pool is a chart that gaps on the first buy. Decide the depth, decide who provides it, and remember that LPs earn the LP fee, including the dynamic one. If the opening fee is very high and you are the only LP, you are paying yourself. Do the arithmetic in public if you do it at all."
+    "text": "Liquidity is still your job. Floor graduation is the exception that proves it: until the quote volume graduates, only the hook can add or remove liquidity, and the sponsor seeds that position and may reclaim it afterwards. An empty sponsor is the controller. Every other hook leaves the book to you. A perfect stack on an empty pool is a chart that gaps on the first buy. Decide the depth, decide who provides it, and remember that LPs earn the LP fee, including the dynamic one. If the opening fee is very high and you are the only LP, you are paying yourself. Do the arithmetic in public if you do it at all."
   },
   {
     "id": "p208",

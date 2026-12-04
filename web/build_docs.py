@@ -174,7 +174,7 @@ PAGES = [
 <ul>
   <li>The launch fee, the mature fee, and the quote volume that graduates the pool.</li>
   <li>The price line.</li>
-  <li>A seed position, funded by the controller, which the controller can take back after graduation.</li>
+  <li>A seed position. The sponsor funds it and can take it back after graduation. Leave the sponsor empty and it is the controller. When TalosLaunch opens the pool, name a wallet, because that launcher cannot call seed after it returns.</li>
 </ul>
 <p>This pool has to be created with a dynamic fee. The hook sets the fee itself.</p>
 """,
@@ -190,7 +190,7 @@ PAGES = [
 <p class="lead"><b>Refill budget</b> limits how much quote token a wallet can spend on buys, then gives that budget back over time.</p>
 <h2>What a trader sees</h2>
 <p>A buy spends the quote token it paid against the wallet's remaining budget. If the buy is larger than the budget, it reverts. The budget starts at the capacity you set. After a buy, it refills by a fixed amount every block, and it never refills past the capacity. Sells do not spend the budget.</p>
-<p>Buys also pay a fee in the launch token. On a wallet's first buy, part of that fee can go to a referrer carried in the swap. Later buys send the whole fee to the treasury.</p>
+<p>Buys also pay a fee in the launch token. On a wallet's first buy, part of that fee can go to a referrer carried in the swap. A number small enough to be a lock length is not treated as an address. Later buys send the whole fee to the treasury.</p>
 <div class="call"><strong>Example</strong><p>Capacity is 1 token of quote, and the refill is a little every block. A wallet can buy until it has spent 1. The next buy reverts until the refill has caught up. The first of those buys can share the fee with the address that referred them.</p></div>
 <h2>What you set</h2>
 <ul>
@@ -306,7 +306,7 @@ PAGES = [
         "body": """
 <p class="lead"><b>Buyback</b> is one call. There is no stored budget, no oracle, no keeper, and no protocol fee.</p>
 <h2>What a caller sees</h2>
-<p>A wallet or a contract approves this hook for the quote token and calls <code>buyback</code> with an amount and a minimum number of launch tokens. The hook swaps through the pool. The caller pays their own quote token. The sink receives the launch tokens. If the swap would return less than the minimum, it reverts and the quote stays with the caller.</p>
+<p>A wallet or a contract approves this hook for the quote token and calls <code>buyback</code> with an amount and a minimum number of launch tokens. The hook swaps through the pool. The caller pays their own quote token. The sink receives the launch tokens. If a match chest is on the same pool, the bonus that chest sends to the swapping address is forwarded to the sink as well. If the swap would return less than the minimum, it reverts and the quote stays with the caller. The minimum is the pool output, before that bonus.</p>
 <div class="call"><strong>The sink is chosen once</strong><p>The launch names the sink at registration. Nobody can change it later. A buyback is a real buy, so the other hooks on the hub still apply. If wave schedule is on the same pool and the window is closed, the buyback reverts with every other buy.</p></div>
 <h2>What you set</h2>
 <ul>
@@ -370,7 +370,7 @@ PAGES = [
         "body": """
 <p class="lead"><b>Match chest</b> adds tokens on top of a buy. The extra tokens belong to the hook. They are not taken from the pool.</p>
 <h2>What a trader sees</h2>
-<p>Anyone can deposit launch tokens into the chest. On a buy, the trader receives an extra slice of those tokens, up to the match you set, and up to whatever is left. An empty chest does not block the buy. A sell is not matched.</p>
+<p>Anyone can deposit launch tokens into the chest. On a buy, the trader receives an extra slice of those tokens, up to the match you set, and up to whatever is left. A buyback's trader is the buyback hook, and that hook forwards the slice to the sink. An empty chest does not block the buy. A sell is not matched.</p>
 <div class="call"><strong>Example</strong><p>The match is 100% and the chest holds 10 tokens. A buy that receives 0.4 launch tokens from the pool also receives 0.4 from the chest. The chest then holds 9.6.</p></div>
 <p>The depositor approves this contract. A fee-on-transfer token is rejected, because the chest counts what actually arrived.</p>
 """,
@@ -542,13 +542,13 @@ PAGES = [
   <li><code>createLaunch</code> on every module, from the launch controller. The pool key uses the hub as <code>hooks</code>.</li>
   <li><code>hub.createMarket(key, modules)</code> from that same controller. The array is the run order.</li>
   <li><code>PoolManager.initialize</code> from that same controller.</li>
-  <li>Add liquidity. For the floor hook, the controller calls <code>seed</code> instead, and approves the hook for both tokens.</li>
+  <li>Add liquidity. For the floor hook, the sponsor calls <code>seed</code> instead, and approves the hook for both tokens. An empty sponsor is the controller.</li>
 </ol>
 <h2>Single hook</h2>
 <p>Leave the hub out. The pool key's hook is the module. Call <code>createLaunch</code>, then initialize, from the same wallet.</p>
 <div class="call"><strong>Dynamic fee</strong><p>Band fee, milestone unlock, floor graduation, decay fee, calm fee, pioneer seats, dump weight, and drawdown fee set the pool fee themselves. Create those pools with the dynamic fee flag. A static fee is fine for a stack that does not include them.</p></div>
 <h2>Traders</h2>
-<p>Send swaps through TraderRouter. It puts the trader's address in the first word of the hook data. A lock length or a referrer goes in the second word. The hooks ignore a trader address that comes from anyone other than the router you named.</p>
+<p>Send swaps through TraderRouter. It puts the trader's address in the first word of the hook data. A lock length or a referrer goes in the next word. When a pool uses both, the lock is the first of those and the referrer is the second. The hooks ignore a trader address that comes from anyone other than the router you named.</p>
 """,
     },
     {
@@ -613,7 +613,7 @@ new TalosLaunch().open(manager, hub, key, modules, calls, sqrtPriceX96);</pre></
   <li><b>Charge more when a wallet sells a large share of what it bought.</b> Dump weight. A wallet that never bought pays the minimum.</li>
   <li><b>Charge more after the launch token has fallen.</b> Drawdown fee. Buys pay the calm fee and move the anchor.</li>
   <li><b>Lock sells, then cut the fee twice as volume arrives.</b> Milestones.</li>
-  <li><b>Lock sells through a price, then open the pool.</b> Floor graduation. The controller seeds the liquidity. Outside LPs join after graduation.</li>
+  <li><b>Lock sells through a price, then open the pool.</b> Floor graduation. The sponsor seeds the liquidity. Outside LPs join after graduation.</li>
   <li><b>Stop a price from jumping away from a slow anchor.</b> Twap guard. The anchor does not follow every trade.</li>
   <li><b>Add bonus tokens on a buy.</b> Match chest. You deposit the bonus tokens first. An empty chest does not block the trade.</li>
   <li><b>Buy the launch token from the pool in one call.</b> Buyback. The sink is chosen once. Other hooks still see the swap.</li>
@@ -683,7 +683,7 @@ new TalosLaunch().open(manager, hub, key, modules, calls, sqrtPriceX96);</pre></
 <p>TraderRouter packs <code>hookData</code> as <code>abi.encodePacked(bytes32 trader, extra)</code>.</p>
 <ul>
   <li><b>Word 0, bytes 0–31.</b> The trader, as <code>bytes32(uint256(uint160(trader)))</code>. This is the wallet that called <code>swapExactInput</code>. Hooks read it only when <code>msg.sender</code> is the trusted router stored at registration.</li>
-  <li><b>The extra bytes.</b> Whatever you passed as <code>extra</code>. Conviction lock reads the next 32 bytes as the lock duration in blocks. Refill budget reads the next 32 bytes as a referrer address, and only on that wallet's first buy. Stabilizer does not read this word. If the word is missing, the hook treats it as zero: no lock, no referrer.</li>
+  <li><b>The extra bytes.</b> Whatever you passed as <code>extra</code>. With one 32-byte word, conviction lock reads a lock duration and refill budget reads a referrer. With two words, the first is the lock and the second is the referrer, so the two hooks can share a pool. A value that fits in 32 bits is a lock length, and refill will not pay it to <code>address(that number)</code>. Stabilizer does not read these words. A missing word is zero: no lock, no referrer.</li>
 </ul>
 <p>If the caller is not the trusted router, word 0 is ignored and the trader is <code>msg.sender</code>. The payload word, if any, is then the first 32 bytes instead of the second. A launchpad that swaps from its own contract, and names that contract as the trusted router, must pack the bytes the same way. If it does not, every user of that contract shares one cap.</p>
 <h2>swapExactInput</h2>
@@ -692,7 +692,8 @@ new TalosLaunch().open(manager, hub, key, modules, calls, sqrtPriceX96);</pre></
     zeroForOne,
     amountIn,
     amountOutMin,
-    extra,      // empty, or abi.encode(lockBlocks), or abi.encode(referrer)
+    extra,      // empty, abi.encode(lockBlocks), abi.encode(referrer),
+                // or abi.encode(lockBlocks, referrer) when both hooks are on the pool
     deadline
 );</pre>
 <p style="margin-top:14px"><code>zeroForOne</code> is true when the trader spends currency0. If the launch token is currency1, a buy is <code>zeroForOne = true</code>. If the launch token is currency0, a buy is <code>zeroForOne = false</code>. The router pulls the input from the caller and sends the output to the caller. The caller must approve the router for the input token. Native ETH is rejected.</p>
@@ -811,7 +812,7 @@ new TalosLaunch().open(manager, hub, key, modules, calls, sqrtPriceX96);</pre></
   <li>A module cannot return a custom before-swap delta through the hub.</li>
   <li>A module can pull tokens or relay a fee only while the hub is inside that module's callback for the pool being swapped. A pull has to be the swap's output token. A direct call reverts. A module you chose can still take what its own callback is allowed to take.</li>
   <li>Wallet caps and budgets follow the address the trusted router pins. They do not look at <code>tx.origin</code>.</li>
-  <li>Conviction locks, stabilizer rebates, and buyer-share pots sit on the module, including when the pool's hook is the hub. <code>claim</code> and <code>claimRebate</code> work in both setups. Floor seed liquidity sits on the floor hook until the controller reclaims it.</li>
+  <li>Conviction locks, stabilizer rebates, and buyer-share pots sit on the module, including when the pool's hook is the hub. <code>claim</code> and <code>claimRebate</code> work in both setups. Floor seed liquidity sits on the floor hook until the sponsor reclaims it. An empty sponsor is the controller.</li>
   <li>Nothing here is a promise that a similar idea has never been deployed. Audit the exact parameters you ship.</li>
 </ul>
 """,

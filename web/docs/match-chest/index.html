@@ -50,7 +50,7 @@
     
 <p class="lead"><b>Match chest</b> adds tokens on top of a buy. The extra tokens belong to the hook. They are not taken from the pool.</p>
 <h2>What a trader sees</h2>
-<p>Anyone can deposit launch tokens into the chest. On a buy, the trader receives an extra slice of those tokens, up to the match you set, and up to whatever is left. An empty chest does not block the buy. A sell is not matched.</p>
+<p>Anyone can deposit launch tokens into the chest. On a buy, the trader receives an extra slice of those tokens, up to the match you set, and up to whatever is left. A buyback's trader is the buyback hook, and that hook forwards the slice to the sink. An empty chest does not block the buy. A sell is not matched.</p>
 <div class="call"><strong>Example</strong><p>The match is 100% and the chest holds 10 tokens. A buy that receives 0.4 launch tokens from the pool also receives 0.4 from the chest. The chest then holds 9.6.</p></div>
 <p>The depositor approves this contract. A fee-on-transfer token is rejected, because the chest counts what actually arrived.</p>
 

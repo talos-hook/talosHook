@@ -155,6 +155,7 @@ function runPool(input, hooksOn) {
   let circSold = 0;
   let anchorPrice = openPrice;
   let anchorDay = 0;
+  let pendingPrice = 0;
   let twapSteps = 0;
   let held = 0;
   let unlockDay = 0;
@@ -195,14 +196,15 @@ function runPool(input, hooksOn) {
     const budget = input.quote * turnoverFor(input.scenario, progress);
     const up = target > price * 1.002;
     const down = target < price * 0.998;
-    let catchUp = false;
     if (on("twap")) {
       const stride = Math.max(1, Math.round(input.stride || 1));
-      const b = clamp(input.maxMove, 0, 4);
       if (day - anchorDay >= stride) {
-        const upper = anchorPrice * (1 + b) * (1 + b);
-        const lower = anchorPrice / ((1 + b) * (1 + b));
-        if (price <= upper * 1.000001 && price >= lower * 0.999999) catchUp = true;
+        if (pendingPrice > 0) {
+          if (Math.abs(pendingPrice - anchorPrice) / Math.max(anchorPrice, 1e-18) > 1e-6) twapSteps += 1;
+          anchorPrice = pendingPrice;
+        }
+        anchorDay = day;
+        pendingPrice = 0;
       }
     }
 
@@ -487,12 +489,7 @@ function runPool(input, hooksOn) {
     if (side !== "") {
       lastSide = side;
       lastSideDay = day;
-    }
-    if (catchUp) {
-      const caught = q / t;
-      if (Math.abs(caught - anchorPrice) / Math.max(anchorPrice, 1e-18) > 1e-6) twapSteps += 1;
-      anchorPrice = caught;
-      anchorDay = day;
+      if (on("twap")) pendingPrice = q / t;
     }
     const close = q / t;
     if (close > peak) peak = close;

@@ -51,7 +51,7 @@
 <p class="lead"><b>Refill budget</b> limits how much quote token a wallet can spend on buys, then gives that budget back over time.</p>
 <h2>What a trader sees</h2>
 <p>A buy spends the quote token it paid against the wallet's remaining budget. If the buy is larger than the budget, it reverts. The budget starts at the capacity you set. After a buy, it refills by a fixed amount every block, and it never refills past the capacity. Sells do not spend the budget.</p>
-<p>Buys also pay a fee in the launch token. On a wallet's first buy, part of that fee can go to a referrer carried in the swap. Later buys send the whole fee to the treasury.</p>
+<p>Buys also pay a fee in the launch token. On a wallet's first buy, part of that fee can go to a referrer carried in the swap. A number small enough to be a lock length is not treated as an address. Later buys send the whole fee to the treasury.</p>
 <div class="call"><strong>Example</strong><p>Capacity is 1 token of quote, and the refill is a little every block. A wallet can buy until it has spent 1. The next buy reverts until the refill has caught up. The first of those buys can share the fee with the address that referred them.</p></div>
 <h2>What you set</h2>
 <ul>

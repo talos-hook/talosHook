@@ -134,6 +134,7 @@ contract ConvictionLockHook is LaunchHook {
         uint256 output = _amountOut(delta, params.zeroForOne);
         uint256 feeAmount = output * _feeFor(lockConfig, lockBlocks) / FEE_DENOMINATOR;
         uint256 escrow = lockBlocks == 0 ? 0 : output - feeAmount;
+        if (escrow > type(uint128).max) revert DeltaTooLarge();
         address trader = _trader(config, sender, hookData);
 
         // Take before the receipt exists so a token callback cannot claim this buy.

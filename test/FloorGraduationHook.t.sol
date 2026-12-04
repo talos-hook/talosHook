@@ -31,7 +31,8 @@ contract FloorGraduationHookTest is LaunchFixture {
                 launchFee: 10_000,
                 matureFee: 3_000,
                 graduationQuoteVolume: graduationVolume,
-                limitSqrtPriceX96: Constants.SQRT_PRICE_1_1
+                limitSqrtPriceX96: Constants.SQRT_PRICE_1_1,
+                sponsor: address(0)
             })
         );
         _initPool(IHooks(address(hook)), fee);
