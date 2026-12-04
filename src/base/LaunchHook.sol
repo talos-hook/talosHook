@@ -49,12 +49,16 @@ abstract contract LaunchHook is BaseHook {
 
     mapping(PoolId id => LaunchConfig config) public launches;
 
+    /// @dev A salted deploy is created by this factory, so the factory is msg.sender.
+    /// The wallet that sent the deployment transaction is the one that may call attachHub.
+    address internal constant CREATE2_FACTORY = 0x4e59b44847b379578588920cA78FbF26c0B4956C;
+
     /// @notice Deployer may point this hook at one TalosHook. Zero keeps standalone behavior.
     address public hub;
     address public immutable deployer;
 
     constructor(IPoolManager manager) BaseHook(manager) {
-        deployer = msg.sender;
+        deployer = msg.sender == CREATE2_FACTORY ? tx.origin : msg.sender;
     }
 
     /// @notice One-time link so this hook can run as a module under a hub.

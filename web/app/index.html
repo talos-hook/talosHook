@@ -51,10 +51,76 @@
   </div>
 
   <section id="live" class="sim hidden">
-    <div class="live-empty" style="grid-column: 1 / -1;">
+    <div id="live-absent" class="live-empty hidden" style="grid-column: 1 / -1;">
       <p class="kicker">Live</p>
-      <h2>No pool is indexed yet.</h2>
-      <p class="lede">Talos launches on Elysium mainnet first. Until that deployment is verified, this tab stays empty on purpose. The simulate tab runs the rules on a model market.</p>
+      <h2>No deployment on this chain.</h2>
+      <p class="lede">The contracts are on Elysium mainnet, chain ID 99901. Choose Elysium in the chain menu to read a pool, swap, or open one.</p>
+    </div>
+    <aside class="scenario" id="live-side">
+      <header><span>Pool</span></header>
+      <div class="group">
+        <h3>Look up</h3>
+        <label class="live-label">Token A<input id="look-a" placeholder="0x" autocomplete="off" spellcheck="false"></label>
+        <label class="live-label">Token B<input id="look-b" placeholder="0x" autocomplete="off" spellcheck="false"></label>
+        <label class="live-label">Hook<select id="look-hook"></select></label>
+        <label class="live-label">Fee
+          <select id="look-fee">
+            <option value="500">0.05%</option>
+            <option value="3000" selected>0.30%</option>
+            <option value="10000">1.00%</option>
+            <option value="8388608">Dynamic</option>
+          </select>
+        </label>
+        <label class="live-label">Tick spacing<input id="look-tick" inputmode="numeric" value="60"></label>
+        <button class="btn solid block" type="button" id="look-go">Read pool</button>
+        <p class="hint" id="look-note"></p>
+      </div>
+      <div class="group hidden" id="swap-box">
+        <h3>Swap</h3>
+        <div class="fees" id="swap-side">
+          <button type="button" data-side="a" aria-pressed="true">Pay token A</button>
+          <button type="button" data-side="b">Pay token B</button>
+        </div>
+        <label class="live-label">Amount in<input id="swap-amount" inputmode="decimal" value="1"></label>
+        <label class="live-label">Minimum out<input id="swap-min" inputmode="decimal" value="0"></label>
+        <p class="hint">A minimum of 0 accepts any output. The router writes your wallet into the hook data. You approve that router for the token you pay.</p>
+        <button class="btn solid block" type="button" id="swap-go">Swap</button>
+      </div>
+    </aside>
+    <div class="results" id="live-main">
+      <article class="chart-card">
+        <h3>Elysium contracts</h3>
+        <p class="note">Chain 99901. A stacked pool uses TalosHook. Traders use TraderRouter. These contracts are unaudited.</p>
+        <div id="contract-list"></div>
+      </article>
+      <article class="chart-card">
+        <h3>Open a pool</h3>
+        <p class="note">This sends one transaction to TalosLaunch. It registers the rules, creates the market, and initializes the pool. It does not add liquidity. A blank address uses the connected wallet. The floor sponsor has to be a wallet, because the launcher cannot call seed later.</p>
+        <div class="live-grid">
+          <label class="live-label">Token A<input id="open-a" placeholder="0x" autocomplete="off" spellcheck="false"></label>
+          <label class="live-label">Token B<input id="open-b" placeholder="0x" autocomplete="off" spellcheck="false"></label>
+          <label class="live-label">Launch token
+            <select id="open-which"><option value="a">Token A</option><option value="b">Token B</option></select>
+          </label>
+          <label class="live-label">Price, currency1 per currency0<input id="open-price" inputmode="decimal" value="1"></label>
+          <label class="live-label">Fee
+            <select id="open-fee">
+              <option value="500">0.05%</option>
+              <option value="3000" selected>0.30%</option>
+              <option value="10000">1.00%</option>
+              <option value="8388608">Dynamic</option>
+            </select>
+          </label>
+          <label class="live-label">Tick spacing<input id="open-tick" inputmode="numeric" value="60"></label>
+          <label class="live-label">Launch token decimals<input id="open-dec-launch" inputmode="numeric" value="18"></label>
+          <label class="live-label">Quote token decimals<input id="open-dec-quote" inputmode="numeric" value="18"></label>
+        </div>
+        <p class="hint" id="open-order"></p>
+        <div class="mod-pick" id="mod-pick"></div>
+        <div id="mod-fields"></div>
+        <button class="btn solid block" type="button" id="open-go">Open pool</button>
+        <p class="hint" id="open-note"></p>
+      </article>
     </div>
   </section>
 
@@ -117,16 +183,13 @@
     </div>
   </section>
 
-  <div id="wallet-note" class="live-empty hidden" style="width:min(520px,calc(100% - 32px));margin:0 auto 40px;">
-    <h2>Not live yet.</h2>
-    <p>A wallet connects when the Elysium deployment is up. Simulate does not need one. It never sends a transaction.</p>
-  </div>
-
   <footer class="foot">
     <div><strong>Talos</strong><div><a href="https://taloshook.xyz">taloshook.xyz</a></div></div>
     <nav><a href="/">Home</a><a href="/docs/">Docs</a><a href="/docs/hub/">The hub</a><a href="/admin/">Admin</a></nav>
   </footer>
+  <script src="/abi.js?v=live"></script>
   <script src="/engine.js?v=twap"></script>
-  <script src="/app/sim.js?v=twap"></script>
+  <script src="/app/sim.js?v=live"></script>
+  <script src="/app/live.js?v=live"></script>
 </body>
 </html>

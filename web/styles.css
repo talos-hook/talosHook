@@ -25,7 +25,8 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
-a { color: inherit; }
+a { color: inherit; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; }
 button, input, select { font: inherit; color: inherit; }
 h1, h2, h3 { letter-spacing: -0.045em; line-height: 1.02; font-weight: 800; margin: 0; }
 p { margin: 0; }
@@ -417,6 +418,16 @@ tr.lead td { background: #fff7fb; }
 .fine { color: var(--faint); font-size: 12px; line-height: 1.45; }
 .live-empty { background: #fff; border-radius: 28px; box-shadow: var(--shadow); padding: 64px 32px; text-align: center; }
 .live-empty h2 { font-size: 36px; margin-bottom: 8px; }
+.live-label { display: grid; gap: 4px; margin: 0 0 8px; font-size: 13px; font-weight: 750; }
+.live-label input, .live-label select { width: 100%; border: 0; background: #faf6ec; border-radius: 12px; padding: 8px 10px; font-weight: 700; }
+.live-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.btn.block { width: 100%; margin-top: 8px; }
+.note { color: var(--muted); font-size: 14px; line-height: 1.45; margin-bottom: 10px; }
+.addr-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.addr-row a { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.mod-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.mod-pick .pick { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 13px; font-weight: 700; }
+.chains a { color: var(--pink); }
 .hidden { display: none !important; }
 .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; border-radius: 10px; padding: 6px 8px; font-size: 12px; transform: translate(-50%, -120%); }
 
@@ -442,7 +453,7 @@ tr.lead td { background: #fff7fb; }
   .hero h1 { font-size: 42px; }
   .plate { border-radius: 16px; }
   .flow { grid-template-columns: repeat(3, 1fr); }
-  .trio, .section .grid, .section.flip .grid, .doc-layout, .sim, .stats, .stats.app, .cards, .curve { grid-template-columns: 1fr; direction: ltr; }
+  .trio, .section .grid, .section.flip .grid, .doc-layout, .sim, .stats, .stats.app, .cards, .curve, .live-grid { grid-template-columns: 1fr; direction: ltr; }
   .trio article { border-right: 0; border-bottom: 1px solid var(--line); }
   .section { padding: 56px 0; }
   .wrap, .sim, .appbar { width: min(1120px, calc(100% - 24px)); }

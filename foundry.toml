@@ -8,6 +8,7 @@ out = "out"
 solc_version = "0.8.30"
 src = "src"
 via_ir = true
+gas_limit = 100000000000
 
 [profile.ci]
 

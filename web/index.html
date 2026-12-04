@@ -128,7 +128,7 @@
         </article>
         <article>
           <h2>No admin</h2>
-          <p>Parameters are set at registration and do not have a setter. Nothing is deployed yet. Mining an address is not a deployment.</p>
+          <p>Parameters are set at registration and do not have a setter. The Elysium deployment is listed on the <a href="/docs/networks/">Networks</a> page.</p>
         </article>
       </div>
     </div>
@@ -274,11 +274,11 @@
     <div class="plate" data-plate="networks"></div>
     <p class="kicker">09 · Networks</p>
     <h2>Any compatible EVM chain. Elysium first.</h2>
-    <p class="lede" style="margin: 0 0 18px; text-align: left;">The hooks are ordinary Solidity. They run on any EVM chain that has Uniswap v4. This project launches on Elysium mainnet first, chain ID 99901, gas in HYPE. No contract is deployed yet, so there is no address to copy.</p>
+    <p class="lede" style="margin: 0 0 18px; text-align: left;">The hooks are ordinary Solidity. They run on any EVM chain that has Uniswap v4. On Elysium mainnet, chain ID 99901, the hub is <a href="https://elysium.kinetiq.xyz/address/0x146Ff64157eDF0a766fBE6BEea97119332dFBAC4">0x146Ff64157eDF0a766fBE6BEea97119332dFBAC4</a>. The full list is on the <a href="/docs/networks/">Networks</a> page. No other chain has this deployment.</p>
     <table>
       <thead><tr><th>Network</th><th>Chain ID</th><th>Role</th></tr></thead>
       <tbody>
-        <tr class="lead"><td>Elysium</td><td>99901</td><td class="launch">First launch</td></tr>
+        <tr class="lead"><td>Elysium</td><td>99901</td><td class="launch"><a href="/docs/networks/">Deployed</a></td></tr>
         <tr><td>Elysium testnet</td><td>99801</td><td class="ok">Rehearsal</td></tr>
         <tr><td>Ethereum</td><td>1</td><td class="ok">Compatible</td></tr>
         <tr><td>Base</td><td>8453</td><td class="ok">Compatible</td></tr>
@@ -318,7 +318,7 @@
     document.querySelectorAll("[data-widget]").forEach((el) => Widgets.mount(el));
     document.querySelector("#copy-note").addEventListener("click", async (event) => {
       const button = event.currentTarget;
-      const note = "Talos launches on Elysium mainnet first (chain ID 99901). The hooks also run on any EVM chain with Uniswap v4. Nothing is deployed yet.";
+      const note = "TalosHook on Elysium mainnet (chain ID 99901): 0x146Ff64157eDF0a766fBE6BEea97119332dFBAC4. TraderRouter: 0xc1f1b567Feb8d1476E196D82dE26A11d3ab4B0b1. TalosLaunch: 0x76EAaD27d5b262cf2Efe15E6975dE38624d7bD65. The hooks also run on any EVM chain with Uniswap v4. No other chain has this deployment.";
       try {
         await navigator.clipboard.writeText(note);
         button.textContent = "Copied";

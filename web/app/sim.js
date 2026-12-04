@@ -369,6 +369,7 @@ function renderStack() {
 }
 
 function renderChains() {
+  window.chain = chain;
   $("chain-menu").innerHTML = CHAINS.map((item) => `<button type="button" data-chain="${item.id}" class="${item.id === chain.id ? "on" : ""}">${item.name}<small>${item.kind}</small></button>`).join("");
   $("chain-btn").textContent = chain.name;
   $("quote-unit").textContent = chain.quote;
@@ -396,8 +397,9 @@ $("chain-menu").addEventListener("click", (event) => {
   paint();
   const url = new URL(location.href);
   url.searchParams.set("chain", chain.id);
-  url.searchParams.set("tab", "simulate");
+  url.searchParams.set("tab", $("tab-live").getAttribute("aria-pressed") === "true" ? "live" : "simulate");
   history.replaceState(null, "", url);
+  document.dispatchEvent(new CustomEvent("talos-chain"));
 });
 $("fees").addEventListener("click", (event) => {
   const button = event.target.closest("button[data-fee]");
@@ -446,11 +448,10 @@ function setTab(tab) {
   url.searchParams.set("tab", tab);
   url.searchParams.set("chain", chain.id);
   history.replaceState(null, "", url);
+  document.dispatchEvent(new CustomEvent("talos-tab"));
 }
 $("tab-live").addEventListener("click", () => setTab("live"));
 $("tab-sim").addEventListener("click", () => setTab("simulate"));
-$("wallet").addEventListener("click", () => $("wallet-note").classList.toggle("hidden"));
-
 const params = new URLSearchParams(location.search);
 const asked = CHAINS.find((item) => item.id === params.get("chain"));
 if (asked) chain = asked;

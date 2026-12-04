@@ -87,7 +87,10 @@ contract DeployHooksScript is BaseScript {
         BandFeeHook band = new BandFeeHook{salt: bandSalt}(poolManager);
         MilestoneUnlockHook milestone = new MilestoneUnlockHook{salt: milestoneSalt}(poolManager);
         TwapGuardHook twap = new TwapGuardHook{salt: twapSalt}(poolManager);
-        TalosHook hub = new TalosHook{salt: hubSalt}(poolManager);
+        TalosHook hub = TalosHook(hubAt);
+        if (hubAt.code.length == 0) {
+            hub = new TalosHook{salt: hubSalt}(poolManager);
+        }
         vm.stopBroadcast();
 
         require(address(wave) == waveAt, "WaveScheduleHook address mismatch");

@@ -1,7 +1,7 @@
 [
   {
     "id": "p001",
-    "text": "Talos is a set of Uniswap v4 hooks for a token launch. A pool can store one hook address. TalosHook is that address. It runs the rules you picked, in the order you listed them, inside the trade itself. You do not bolt a second contract onto the swap afterwards and hope the wallet cooperates. If a rule says no, the whole trade unwinds. Nothing is deployed yet, and the contracts are unaudited. Read that twice before you point a launch at them."
+    "text": "Talos is a set of Uniswap v4 hooks for a token launch. A pool can store one hook address. TalosHook is that address. It runs the rules you picked, in the order you listed them, inside the trade itself. You do not bolt a second contract onto the swap afterwards and hope the wallet cooperates. If a rule says no, the whole trade unwinds. The contracts are deployed on Elysium mainnet, chain ID 99901, and they are unaudited. Read that twice before you point a launch at them."
   },
   {
     "id": "p002",

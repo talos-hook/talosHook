@@ -50,7 +50,7 @@
     
 <p class="lead"><b>Five steps</b> stand between you and a pool. The last three should happen together, so nobody else can register your pool key first.</p>
 <ol>
-  <li>Deploy the hub and the hooks you want. Each address has to carry the permission flags for that contract. <code>script/00_DeployHooks.s.sol</code> mines those addresses.</li>
+  <li>On Elysium mainnet the hub, the modules, TraderRouter, and TalosLaunch are already deployed. The addresses are on the <a href="/docs/networks/">Networks</a> page. On any other chain, deploy them. Each hook address has to carry the permission flags for that contract. <code>script/00_DeployHooks.s.sol</code> mines those addresses.</li>
   <li>Deploy TraderRouter against the same PoolManager. Traders should swap through it. It writes the real wallet into the swap data, so a cap or a budget sticks to the right person.</li>
   <li>On each hook, the deployer calls <code>attachHub</code> once, with the hub's address.</li>
   <li>The launch controller calls <code>createLaunch</code> on each hook. The pool key's hook field is the hub, not the individual hook. Then the same wallet calls <code>hub.createMarket</code> with the hooks in the order they should run.</li>

@@ -67,7 +67,7 @@ PAGES = [
         "body": """
 <p class="lead"><b>Five steps</b> stand between you and a pool. The last three should happen together, so nobody else can register your pool key first.</p>
 <ol>
-  <li>Deploy the hub and the hooks you want. Each address has to carry the permission flags for that contract. <code>script/00_DeployHooks.s.sol</code> mines those addresses.</li>
+  <li>On Elysium mainnet the hub, the modules, TraderRouter, and TalosLaunch are already deployed. The addresses are on the <a href="/docs/networks/">Networks</a> page. On any other chain, deploy them. Each hook address has to carry the permission flags for that contract. <code>script/00_DeployHooks.s.sol</code> mines those addresses.</li>
   <li>Deploy TraderRouter against the same PoolManager. Traders should swap through it. It writes the real wallet into the swap data, so a cap or a budget sticks to the right person.</li>
   <li>On each hook, the deployer calls <code>attachHub</code> once, with the hub's address.</li>
   <li>The launch controller calls <code>createLaunch</code> on each hook. The pool key's hook field is the hub, not the individual hook. Then the same wallet calls <code>hub.createMarket</code> with the hooks in the order they should run.</li>
@@ -89,8 +89,36 @@ PAGES = [
         "body": """
 <p class="lead"><b>Elysium mainnet comes first.</b> Chain ID 99901. Gas is HYPE. It is the Kinetiq network that settles to HyperEVM, not the older chain that used IDs 1338 and 1339.</p>
 <p>The hook contracts are plain Solidity. The same code runs on any EVM chain that has a Uniswap v4 PoolManager. Ethereum, Base, Arbitrum, Optimism, Unichain, BNB Chain, and Polygon are compatible homes. Elysium is simply where this project launches.</p>
-<p>Nothing is deployed yet. There is no address on Elysium, on Elysium testnet (chain ID 99801), or anywhere else. The deploy script mines CREATE2 addresses when you are ready to ship. Mining is not deploying.</p>
-<div class="call"><strong>Do not paste an address from another project</strong><p>A hook address is not interchangeable. The low bits of the address are permission flags. Using someone else's address, or inventing one, will not point a pool at these contracts.</p></div>
+<p>Elysium mainnet is the deployment. Chain ID 99901. Gas is HYPE. The explorer is <a href="https://elysium.kinetiq.xyz">elysium.kinetiq.xyz</a>. Elysium testnet (99801) has no Talos deployment, and neither does any other chain. The constructor argument on every hook and on TraderRouter is the Uniswap v4 PoolManager, <code>0xE2e105d3F7209A9DA11f83cCf3E7398a753823F1</code>.</p>
+<ul>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x146Ff64157eDF0a766fBE6BEea97119332dFBAC4">TalosHook</a> <code>0x146Ff64157eDF0a766fBE6BEea97119332dFBAC4</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0xc1f1b567Feb8d1476E196D82dE26A11d3ab4B0b1">TraderRouter</a> <code>0xc1f1b567Feb8d1476E196D82dE26A11d3ab4B0b1</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x76EAaD27d5b262cf2Efe15E6975dE38624d7bD65">TalosLaunch</a> <code>0x76EAaD27d5b262cf2Efe15E6975dE38624d7bD65</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x5d9626AcC119C40fde6174F25674BBb3C402A040">Cohort cap</a> <code>0x5d9626AcC119C40fde6174F25674BBb3C402A040</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0xc8317E92EEbdf86485b4D49b9e9ECa3a807bE044">Conviction lock</a> <code>0xc8317E92EEbdf86485b4D49b9e9ECa3a807bE044</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0xFc1B94014A8124380426f58B02355d928db42044">Stabilizer rebate</a> <code>0xFc1B94014A8124380426f58B02355d928db42044</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x16bBC2c59A1E0970ef3038248d6Db1bC38A17ac0">Floor graduation</a> <code>0x16bBC2c59A1E0970ef3038248d6Db1bC38A17ac0</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x6Acc177973c41ac2aF14EDaBFd98E6b69210e044">Refill budget</a> <code>0x6Acc177973c41ac2aF14EDaBFd98E6b69210e044</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x871401FE887c1D6aB46E0db19109c2C4344Aa080">Wave schedule</a> <code>0x871401FE887c1D6aB46E0db19109c2C4344Aa080</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x3624C6b9d96f7a78D94b5276FfdA8e0d7145A044">Split stream</a> <code>0x3624C6b9d96f7a78D94b5276FfdA8e0d7145A044</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x1c30dC8dB42cc4dae9776D0C9fa30a767f7cF080">Band fee</a> <code>0x1c30dC8dB42cc4dae9776D0C9fa30a767f7cF080</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0xddf078B182eF4a31e97d410c63bD4261F16730c0">Milestone unlock</a> <code>0xddf078B182eF4a31e97d410c63bD4261F16730c0</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x4054982cEE0f5f87a48df6eD775C6f391f4Ff040">Twap guard</a> <code>0x4054982cEE0f5f87a48df6eD775C6f391f4Ff040</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x7f1e820E29bf2B38c67826d8DA0af1329C90e0C0">Sell delay</a> <code>0x7f1e820E29bf2B38c67826d8DA0af1329C90e0C0</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x210510F2cDdc92E090a622ba61d4b3672e5E3080">Decay fee</a> <code>0x210510F2cDdc92E090a622ba61d4b3672e5E3080</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0xD875Ff7277bA1bCA34AAA2F11bb85CEBD6926080">Clip size</a> <code>0xD875Ff7277bA1bCA34AAA2F11bb85CEBD6926080</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0xa5943A8cceBAD85BeD7195ea310BB4B489812044">Buyer share</a> <code>0xa5943A8cceBAD85BeD7195ea310BB4B489812044</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x44504f585AFF4d1950BB98f5ec26bb592D26e040">Circulation leash</a> <code>0x44504f585AFF4d1950BB98f5ec26bb592D26e040</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0xA8B715847F659e7Ae12d09Ac015040B4ab3f2000">Buyback</a> <code>0xA8B715847F659e7Ae12d09Ac015040B4ab3f2000</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x65582904259a3CAfcb81Ab23ff4b03d960C2b0C0">Calm fee</a> <code>0x65582904259a3CAfcb81Ab23ff4b03d960C2b0C0</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0xEC2C2dcf90521697F5A5e594a043ADB0faABe0C0">Pioneer seats</a> <code>0xEC2C2dcf90521697F5A5e594a043ADB0faABe0C0</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0xe90E1Fd983e36743A93D490d5B5f546a7512a0C0">Dump weight</a> <code>0xe90E1Fd983e36743A93D490d5B5f546a7512a0C0</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x8dAf5d03B2F6e02217dC4E25a0DD5cd9e412A040">Match chest</a> <code>0x8dAf5d03B2F6e02217dC4E25a0DD5cd9e412A040</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0x081B3451f31EF74e0a37D23E3a53a6F28E7920c0">Block quota</a> <code>0x081B3451f31EF74e0a37D23E3a53a6F28E7920c0</code></li>
+  <li><a href="https://elysium.kinetiq.xyz/address/0xfA8498b71d570025118Bde82A2cD993A145570c0">Drawdown fee</a> <code>0xfA8498b71d570025118Bde82A2cD993A145570c0</code></li>
+</ul>
+<p>Each module is already attached to that hub. A stacked pool names TalosHook in the pool key and lists the modules in <code>TalosLaunch.open</code>. Traders swap through TraderRouter. The <a href="/app/?tab=live">live tab</a> reads a pool, sends that swap, and can open a new pool.</p>
+<div class="call"><strong>An earlier address is not this deployment</strong><p>A hook address is not interchangeable. The low bits are permission flags. A previous mining of these contracts is not the set above. Do not point a pool at an address from this list unless it is the one you mean.</p></div>
 """,
     },
     {
@@ -805,7 +833,7 @@ new TalosLaunch().open(manager, hub, key, modules, calls, sqrtPriceX96);</pre></
         "body": """
 <p class="lead"><b>Read this before a launch.</b> The contracts are a starting implementation. They are unaudited.</p>
 <ul>
-  <li>No network has a deployment. Do not treat any address you did not mine and deploy as Talos.</li>
+  <li>Elysium mainnet, chain ID 99901, is the deployment. The addresses are on the Networks page. No other chain has these contracts. Do not treat any other address as Talos.</li>
   <li>Swaps are exact-input ERC-20 only. Use WETH, not native ETH. Tokens must not take a fee on transfer.</li>
   <li>A stack is at most eight modules. Order is fixed at registration.</li>
   <li>The highest fee override wins. There is no averaging.</li>
